@@ -121,7 +121,7 @@
 		if(I:assignment == "Captain" || I:assignment == "Head of Personell")
 			if(in_computer)
 				operating = 1
-				if(in_computer) in_computer:registered = input(user, "Who will this card be registered to?", "ID system", in_computer:registered) as text
+				if(in_computer) in_computer:registered = sanitize_name(input(user, "Who will this card be registered to?", "ID system", in_computer:registered) as text)
 				if(in_computer) in_computer:access_level = input(user, "What will be their general access level? 1-5", "ID system", in_computer:access_level) as num
 				if(in_computer) in_computer:lab_access = input(user, "What will be their lab access level? 1-5", "ID system", in_computer:lab_access) as num
 				if(in_computer) in_computer:engine_access = input(user, "What will be their engineering access level? 1-5", "ID system", in_computer:engine_access) as num

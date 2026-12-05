@@ -1,4 +1,7 @@
 *.dmb
 *.rsc
 *.lk
+*.int
 .vscode/
+data/
+logs/

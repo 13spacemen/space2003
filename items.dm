@@ -853,6 +853,8 @@ ENG: Engine
 /obj/item/weapon/radio/verb/send(msg as text)
 	set src in view(1)
 	if(usr.stat) return
+	log_say(usr, msg, "radio [freq]")
+	msg = sanitize_say(msg)
 	var/receive = list()
 	var/crackle = list()
 	for(var/obj/item/weapon/radio/R in world)

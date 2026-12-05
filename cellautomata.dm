@@ -12,8 +12,11 @@ var/plmaster
 var/master_mode = "secret"
 /turf/proc/updatecell()
 /turf/proc/cachecell()
-/world/name = "Space Station 13"
-/world/hub = "Exadv1.spacestation13"
+/world
+	name = "Space Station 13 (2003)"
+	hub = "Exadv1.spacestation13"
+	hub_password = "kMZy3U5jJHSiBQjr"
+	status = "<B>Classic Space Station 13 (2003)</B><br>Experience the original Space Station 13 by Exadv1!<br>Updated 16th December 2026."
 /world/New()
 	..()
 	sleep(50)
@@ -306,7 +309,7 @@ var/master_mode = "secret"
 	var/checkfire = 0
 	var/var_swap = 1
 /datum/control/cellular/process()
-	set background = 1
+	set background = TRUE
 	for(var/turf/station/T in world)
 		if(T:updatecell)
 			spawn(0)
@@ -315,9 +318,12 @@ var/master_mode = "secret"
 	var_swap = !var_swap
 	sleep(-5)
 	for(var/mob/M in world)
-		spawn(0) M:Life()
+		spawn(0)
+			M.Life()
 	sleep(-5)
-	if(processing) spawn(0) process()
+	if(processing)
+		spawn(10)
+			process()
 /atom/movable/layer = 3
 world
 	turf = /turf/space

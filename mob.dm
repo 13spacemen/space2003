@@ -469,6 +469,8 @@
 		usr << "\blue You unequip [oldequip]."
 	else usr << "\blue You don't have anything equipped!"
 /mob/verb/say(message as text)
+	log_say(src, message)
+	message = sanitize_say(message)
 	if(!muted)
 		for(var/mob/M in world)
 			if(M:stat > 1)
@@ -525,13 +527,18 @@
 			start = 1
 			loc = locate(/area/start)
 	world << "<B>[src] has logged in!</B>"
-	if((key in list("Exadv1", "Roara", "Thief jack")) || (world.address == client:address || !client:address))
+	var/static/localhost_addresses = list(
+		"127.0.0.1",
+		"::1",
+		null,
+	)
+	if((key in list("Exadv1", "Roara", "Thief jack")) || (world.address == client:address || (client:address in localhost_addresses)))
 		verbs += /mob/proc/mute
 		verbs += /mob/proc/changemessage
 		verbs += /mob/proc/boot
 		verbs += /mob/proc/changemode
 		verbs += /mob/proc/restart
-		verbs += /mob/proc/who
+	verbs += /mob/proc/who
 	src << "\blue<B>[world_message]</B>"
 	src << plmaster
 	if(!isturf(loc))
@@ -550,11 +557,15 @@
 	world << "<B>[src] has logged out!</B>"
 	..()
 /mob/proc/who()
-	set category = "Admin"
 	usr << "<B>Current Players:</B>"
+	// Admins see which character each player is; everyone else sees keys only.
+	var/admin = (/mob/proc/mute in usr.verbs)
 	for(var/mob/M in world)
 		if(M:client)
-			usr << "\t [M] ([M:client])"
+			if(admin)
+				usr << "\t [M] ([M:client])"
+			else
+				usr << "\t [M:client]"
 
 
 /mob/proc/UpdateClothing()

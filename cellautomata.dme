@@ -18,10 +18,12 @@
 #include "demo.dm"
 #include "demo2.dm"
 #include "engine.dm"
+#include "host_qol.dm"
 #include "instructions.dm"
 #include "items.dm"
 #include "mob.dm"
 #include "shuttle.dm"
 #include "weap_sat.dm"
+#include "skin.dmf"
 #include "cellautomata.dmm"
 // END_INCLUDE
