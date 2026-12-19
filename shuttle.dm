@@ -1,23 +1,36 @@
+/area/shuttle
 
 /turf/station/shuttle
 	icon = 'icons/shuttle.dmi'
+
+/turf/station/shuttle/wall
+	icon_state = "wall"
+	opacity = TRUE
+	density = TRUE
+	updatecell = FALSE
+
+/turf/station/shuttle/floor
+	icon_state = "floor"
+	updatecell = TRUE
+
 /obj/computer/shuttle
 	icon = 'icons/shuttle.dmi'
 	icon_state = "shuttlecom"
-	density = 1
-	var/mob/authorized = list()
+	density = TRUE
+	var/list/authorized = list()
 	var/auth_need = 3
-/area/shuttle
+
 /obj/computer/shuttle/verb/restabalize()
 	set src in oview(1)
 	world << "\red<B>Restabalizing shuttle atmosphere!</B>"
 	var/A = locate(/area/shuttle)
-	for(var/T as turf in A)
+	for(var/turf/T in A)
 		T:oxygen = 1000
 		T:poison = 0
 		T:firelevel = 0
 		T:co2 = 0
 	world << "\red<B>Shuttle Restabalized!</B>"
+
 /obj/computer/shuttle/attackby(obj/W, mob/user)
 	if(!istype(W, /obj/item/weapon/card/id) || (!ticker || (!ticker:shuttle_entered || !user)))
 		return
@@ -42,64 +55,59 @@
 			world << "\blue<B>All authorizations to shorting time for shuttle launch have been revoked!</B>"
 			del(authorized)
 
-
-/turf/station/shuttle/wall
-	icon_state = "wall"
-	opacity = 1
-	density = 1
-	updatecell = 0
-/turf/station/shuttle/floor
-	icon_state = "floor"
-	updatecell = 1
 /obj/shuttle/door
 	icon = 'icons/shuttle.dmi'
 	icon_state = "door1"
-	opacity = 1
-	density = 1
-	var/visible = 1
+	opacity = TRUE
+	density = TRUE
+	var/visible = TRUE
 	var/operating
-	anchored = 1
-/obj/laser
-	var/damage = 0
-	var/range = 10
+	anchored = TRUE
+
 /obj/shuttle/door/New()
-	..()
 	var/T = loc
-	if(istype(T, /turf))
-		if(density) T:updatecell = 0
+	if(isturf(T))
+		if(density)
+			T:updatecell = FALSE
+
 /obj/shuttle/door/Move(turf/NewLoc)
 	. = ..()
 	if(density)
 		var/location = loc
-		if(istype(location, /turf))
-			location:updatecell = 0
+		if(isturf(location))
+			location:updatecell = FALSE
+
 /obj/shuttle/door/verb/open()
 	set src in oview(1)
-	if(operating) return
-	operating = 1
+	if(operating)
+		return
+	operating = TRUE
 	flick("doorc0", src)
 	icon_state = "door0"
 	sleep(15)
-	density = 0
-	opacity = 0
+	density = FALSE
+	opacity = FALSE
 	var/T = loc
-	if(istype(T, /turf))
-		T:updatecell = 1
+	if(isturf(T))
+		T:updatecell = TRUE
 	verbs -= /obj/shuttle/door/verb/open
 	verbs += /obj/shuttle/door/proc/close
-	operating = 0
+	operating = FALSE
+
 /obj/shuttle/door/proc/close()
 	set src in oview(1)
-	if(operating) return
-	operating = 1
+	if(operating)
+		return
+	operating = TRUE
 	flick("doorc1", src)
 	icon_state = "door1"
-	density = 1
-	if(visible) opacity = 1
+	density = TRUE
+	if(visible)
+		opacity = TRUE
 	var/T = loc
-	if(istype(T, /turf))
-		T:updatecell = 0
+	if(isturf(T))
+		T:updatecell = FALSE
 	sleep(15)
 	verbs += /obj/shuttle/door/verb/open
 	verbs -= /obj/shuttle/door/proc/close
-	operating = 0
+	operating = FALSE

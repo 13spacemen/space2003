@@ -1,5 +1,6 @@
 
 /turf
+	icon = 'icons/turfs.dmi'
 	var/firelevel
 	var/oxygen = 1000
 	var/oldoxy
@@ -12,66 +13,74 @@
 	var/tmpco2
 	var/airdir
 	var/airforce
-	var/checkfire = 1
+	var/checkfire = TRUE
 	var/atmoalt
+	var/updatecell
+
 /turf/New()
 	if((x & 1) == (y & 1))
-		checkfire = 0
+		checkfire = FALSE
 	tmpoxy = oxygen
 	oldoxy = oxygen
 	tmppoison = poison
 	oldpoison = poison
 	tmpco2 = co2
 	oldco2 = co2
-	..()
-/turf/proc/unburn() icon_state = initial(icon_state)
+	for(var/atom/movable/AM in src)
+		spawn(0)
+			Entered(AM)
+
+/turf/proc/unburn()
+	icon_state = initial(icon_state)
+
 /turf/proc/Neighbors()
 	var/L = list(NORTH, SOUTH, EAST, WEST)
 	for(var/obj/door/window/D in src)
-		if(!D:density) goto label1
+		if(!D:density)
+			continue
 		if(D:dir & 12)
 			L -= SOUTH
 		else
 			L -= EAST
-		label1
 	for(var/obj/window/D in src)
-		if(!D:density) goto label2
+		if(!D:density)
+			continue
 		L -= D:dir
 		if(D:dir == SOUTHWEST)
 			L:len = null
 			return L
-		label2
 	return L
+
 /turf/proc/FindTurfs()
 	var/L = list()
 	for(var/dir in Neighbors())
 		var/T = get_step(src, dir)
 		if(!T || !T:updatecell)
-			goto label1
+			continue
 		L += T
 		for(var/obj/door/window/D in T)
-			if(!D:density) goto label2
+			if(!D:density)
+				continue
 			var/direct = get_dir(src, T)
 			if(D:dir & 12 && direct & 1)
 				L -= T
-				goto label2
+				continue
 			else if(direct & 8)
 				L -= T
-				goto label2
-			label2
+				continue
 		for(var/obj/window/D in T)
-			if(!D:density) goto label3
+			if(!D:density)
+				continue
 			var/direct = get_dir(T, src)
 			if(D:dir == SOUTHWEST)
 				L -= T
-				goto label3
+				continue
 			else if(direct == D:dir)
 				L -= T
-				goto label3
-			label3
-		label1
+				continue
 	return L
-/turf/updatecell()
+
+/turf/proc/updatecell()
 	checkfire = !checkfire
 	if(checkfire)
 		if(cellcontrol:var_swap)
@@ -80,12 +89,13 @@
 			var/tpoison = poison
 			var/tco2
 			var/burn = firelevel >= 10
-			for(var/T as turf in src.FindTurfs())
+			for(var/turf/T in FindTurfs())
 				divideby++
 				total += T:oldoxy
 				tpoison += T:oldpoison
 				tco2 += T:co2
-				if(T:firelevel >= 100) burn = 1
+				if(T:firelevel >= 100)
+					burn = TRUE
 			oxygen = total / divideby
 			poison = tpoison / divideby
 			co2 = tco2 / divideby
@@ -93,7 +103,8 @@
 				overlays = list(plmaster)
 			else
 				overlays = null
-			if(burn) firelevel = oxygen + poison
+			if(burn)
+				firelevel = oxygen + poison
 			if(firelevel >= 100)
 				icon_state = "burning"
 				if(oxygen > 50)
@@ -109,16 +120,15 @@
 				if(locate(/obj/water) in src)
 					firelevel = 0
 				var/A = loc
-				if(!istype(A, /area)) goto label1
-				for(var/obj/firealarm/F in src)
-					if(F:working && F:detecting)
-						A:firealert()
-						break
+				if(isarea(A))
+					for(var/obj/firealarm/F in src)
+						if(F:working && F:detecting)
+							A:firealert()
+							break
 			else
 				firelevel = 0
 				if(icon_state == "burning")
 					unburn()
-			label1
 			tmpoxy = oxygen
 			tmppoison = poison
 			tmpco2 = co2
@@ -128,12 +138,13 @@
 			var/tpoison = poison
 			var/tco2 = co2
 			var/burn = firelevel >= 10
-			for(var/T as turf in src.FindTurfs())
+			for(var/turf/T in FindTurfs())
 				divideby++
 				total += T:tmpoxy
 				tpoison += T:tmppoison
 				tco2 += T:co2
-				if(T:firelevel >= 100) burn = 1
+				if(T:firelevel >= 100)
+					burn = TRUE
 			oxygen = total / divideby
 			poison = tpoison / divideby
 			co2 = tco2 / divideby
@@ -141,7 +152,8 @@
 				overlays = list(plmaster)
 			else
 				overlays = null
-			if(burn) firelevel = oxygen + poison
+			if(burn)
+				firelevel = oxygen + poison
 			if(firelevel >= 100)
 				icon_state = "burning"
 				if(oxygen > 50)
@@ -158,15 +170,14 @@
 				if(locate(/obj/water) in src)
 					firelevel = 0
 				var/A = loc
-				if(!istype(A, /area)) goto label2
-				for(var/obj/firealarm/F in src)
-					if(F:working && F:detecting)
-						A:firealert()
-						break
+				if(isarea(A))
+					for(var/obj/firealarm/F in src)
+						if(F:working && F:detecting)
+							A:firealert()
+							break
 			else if(icon_state == "burning")
 				firelevel = 0
 				unburn()
-			label2
 			oldoxy = oxygen
 			oldpoison = poison
 			oldco2 = co2
@@ -179,7 +190,7 @@
 			airdir = null
 			airforce = 0
 			var/adiff
-			for(var/T as turf in src.FindTurfs())
+			for(var/turf/T in FindTurfs())
 				divideby++
 				total += T:oldoxy
 				tpoison += T:oldpoison
@@ -191,7 +202,8 @@
 			if(airforce >= 20)
 				for(var/atom/movable/AM in src)
 					if(!AM:anchored && AM:weight <= airforce)
-						spawn(0) step(AM, airdir)
+						spawn(0)
+							step(AM, airdir)
 			oxygen = total / divideby
 			poison = tpoison / divideby
 			co2 = tco2 / divideby
@@ -216,7 +228,7 @@
 			airdir = null
 			airforce = 0
 			var/adiff
-			for(var/T as turf in src.FindTurfs())
+			for(var/turf/T in FindTurfs())
 				divideby++
 				total += T:tmpoxy
 				tpoison += T:tmppoison
@@ -228,7 +240,8 @@
 			if(airforce >= 20)
 				for(var/atom/movable/AM in src)
 					if(!AM:anchored && AM:weight <= airforce)
-						spawn(0) step(AM, airdir)
+						spawn(0)
+							step(AM, airdir)
 			oxygen = total / divideby
 			poison = tpoison / divideby
 			co2 = tco2 / divideby
@@ -245,8 +258,6 @@
 			oldoxy = oxygen
 			oldpoison = poison
 			oldco2 = co2
-	spawn(1) if(atmoalt) atmoalt:afterupdate()
-
-/turf
-	icon = 'icons/turfs.dmi'
-	var/updatecell
+	spawn(1)
+		if(atmoalt)
+			atmoalt:afterupdate()

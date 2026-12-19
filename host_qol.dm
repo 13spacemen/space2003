@@ -4,7 +4,6 @@
 #define MAX_SAY_LENGTH 300
 #define MAX_NAME_LENGTH 32
 #define PLAYER_SAVEFILE "data/players.sav"
-#define STATUS_INTERVAL 600 // how often the hub status is refreshed, in 1/10 s
 
 // --- Hotkey mode -----------------------------------------------------------
 // skin.dmf has two macro sets: "macro" (the classic arrow keys) and "hotkeys"
@@ -89,14 +88,6 @@
 // --- Live hub status: the static text from /world/status plus the mode ------
 
 var/base_status
-
-/world/New()
-	spawn(0)
-		base_status = status
-		while(TRUE)
-			update_status()
-			sleep(STATUS_INTERVAL)
-	..()
 
 /proc/update_status()
 	// master_mode is what players were told; for secret rounds that hides the
