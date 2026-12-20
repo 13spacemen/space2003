@@ -177,6 +177,15 @@ menu "menu"
 		name = "&Stretch to fit"
 		command = ".winset \"mapwindow.map.icon-size=0\""
 		category = "&Icons"
+		is-checked = false
+		can-check = true
+		group = "size"
+		is-disabled = false
+		saved-params = "is-checked"
+	elem "icon64"
+		name = "&64x64"
+		command = ".winset \"mapwindow.map.icon-size=64\""
+		category = "&Icons"
 		is-checked = true
 		can-check = true
 		group = "size"
@@ -201,6 +210,42 @@ menu "menu"
 		is-disabled = false
 		saved-params = "is-checked"
 	elem 
+		name = ""
+		command = ""
+		category = "&Icons"
+		is-checked = false
+		can-check = false
+		group = ""
+		is-disabled = false
+		saved-params = "is-checked"
+	elem "zoomnormal"
+		name = "&Pixel sharp (default)"
+		command = ".winset \"mapwindow.map.zoom-mode=normal\""
+		category = "&Icons"
+		is-checked = true
+		can-check = true
+		group = "zoom"
+		is-disabled = false
+		saved-params = "is-checked"
+	elem "zoomdistort"
+		name = "&Nearest neighbour"
+		command = ".winset \"mapwindow.map.zoom-mode=distort\""
+		category = "&Icons"
+		is-checked = false
+		can-check = true
+		group = "zoom"
+		is-disabled = false
+		saved-params = "is-checked"
+	elem "zoomblur"
+		name = "S&mooth (bilinear)"
+		command = ".winset \"mapwindow.map.zoom-mode=blur\""
+		category = "&Icons"
+		is-checked = false
+		can-check = true
+		group = "zoom"
+		is-disabled = false
+		saved-params = "is-checked"
+	elem
 		name = ""
 		command = ""
 		category = "&Icons"
@@ -446,8 +491,9 @@ window "mapwindow"
 		border = none
 		drop-zone = true
 		right-click = false
-		saved-params = "icon-size"
-		icon-size = 0
+		saved-params = "icon-size;zoom-mode"
+		icon-size = 64
+		zoom-mode = normal
 		text-mode = false
 		on-show = ".winset\"mainwindow.mainvsplit.left=mapwindow\""
 		on-hide = ".winset\"mainwindow.mainvsplit.left=\""
