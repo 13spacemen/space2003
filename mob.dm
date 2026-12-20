@@ -15,7 +15,7 @@
 	return 1
 /obj/proc/relaymove()
 /obj/screen
-	icon = 'screen.dmi'
+	icon = 'icons/screen.dmi'
 	layer = 20
 /obj/screen/Click()
 	switch(name)
@@ -562,22 +562,22 @@
 	if(wear_mask)
 		if(istype(wear_mask, /obj/item/weapon/clothing/mask/gasmask))
 			if(canmove)
-				overlays += image(icon = 'mob.dmi', icon_state = "gas_mask", layer = MOB_LAYER)
+				overlays += image(icon = 'icons/mob.dmi', icon_state = "gas_mask", layer = MOB_LAYER)
 			else
-				overlays += image(icon = 'mob.dmi', icon_state = "gas_mask2", layer = MOB_LAYER)
+				overlays += image(icon = 'icons/mob.dmi', icon_state = "gas_mask2", layer = MOB_LAYER)
 	if(wear_suit)
 		if(istype(wear_suit, /obj/item/weapon/clothing/suit/firesuit))
 			if(canmove)
-				overlays += image(icon = 'mob.dmi', icon_state = "fire_suit", layer = MOB_LAYER)
+				overlays += image(icon = 'icons/mob.dmi', icon_state = "fire_suit", layer = MOB_LAYER)
 			else
-				overlays += image(icon = 'mob.dmi', icon_state = "fire_suit2", layer = MOB_LAYER)
+				overlays += image(icon = 'icons/mob.dmi', icon_state = "fire_suit2", layer = MOB_LAYER)
 	if(wear_id)
 		name = wear_id:registered
 	else
 		name = rname
 	if(gender == "female")
-		icon = 's13fem.dmi'
-	else icon = 'mob.dmi'
+		icon = 'icons/s13fem.dmi'
+	else icon = 'icons/mob.dmi'
 /mob/verb/remove(obj/O in contents)
 	set src in oview(1)
 	if(canmove && client)
@@ -618,7 +618,7 @@
 
 
 /mob
-	icon = 'mob.dmi'
+	icon = 'icons/mob.dmi'
 	icon_state = "mob0"
 	density = 1
 	layer = 4

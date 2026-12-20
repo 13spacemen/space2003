@@ -44,7 +44,7 @@ var/datum/engine_eject/engine_eject_control
 	new /obj/rack(usr.loc)
 	del(src)
 /obj/table
-	icon = 'table.dmi'
+	icon = 'icons/table.dmi'
 	icon_state = "Table2"
 	density = 1
 	anchored = 1
@@ -62,7 +62,7 @@ var/datum/engine_eject/engine_eject_control
 		icon_state = "Table2broken"
 		density = 0
 /obj/rack
-	icon = 'Icons.dmi'
+	icon = 'icons/Icons.dmi'
 	icon_state = "rack"
 	density = 1
 	anchored = 1
@@ -123,12 +123,12 @@ var/datum/engine_eject/engine_eject_control
 
 
 /obj/weldfueltank
-	icon = 'items.dmi'
+	icon = 'icons/items.dmi'
 	icon_state = "weldtank"
 	density = 1
 	weight = 50
 /obj/water
-	icon = 'water.dmi'
+	icon = 'icons/water.dmi'
 	icon_state = "extinguish"
 	var/amount = 50
 /obj/water/proc/Life()
@@ -149,7 +149,7 @@ var/datum/engine_eject/engine_eject_control
 
 
 /obj/item/weapon
-	icon = 'items.dmi'
+	icon = 'icons/items.dmi'
 	var/force
 	var/damtype = "brute"
 	var/throwforce
@@ -875,7 +875,7 @@ ENG: Engine
 		world << "<B>[usr]-\icon[src]\[[freq]\]-broadcasts (over PA): </B><I>[msg]</I>"
 
 /obj/item/weapon/shard
-	icon = 'shards.dmi'
+	icon = 'icons/shards.dmi'
 	icon_state = "large"
 	force = 4
 	damtype = "brute"

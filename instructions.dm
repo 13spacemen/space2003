@@ -6,7 +6,7 @@
 	var/pmlevel
 	var/omlevel
 /turf/station/floor/grid
-	icon = 'weap_sat.dmi'
+	icon = 'icons/weap_sat.dmi'
 	icon_state = "grid"
 /turf/station/floor/maintain/New()
 	..()
@@ -17,7 +17,7 @@
 	oxygen = omlevel
 /obj/station/alerter
 	name = "Technician"
-	icon = 'turfs.dmi'
+	icon = 'icons/turfs.dmi'
 	icon_state = "mob0"
 	density = 1
 /obj/station/alerter/verb/talk()

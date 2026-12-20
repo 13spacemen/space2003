@@ -26,7 +26,7 @@ The source was not only decompiled but also laid out so that BYOND 334 compiles 
 
 **What is a best guess:** some spellings compile to the same bytes whichever way you write them, so the bytes can't tell us which one the original author used. Examples are the declared types of some local variables, `W as obj` versus `obj/W`, one-line `{ }` blocks and `;`-separated lines, one-line versus indented settings, the order of settings that don't involve strings, and blank lines. The original source may have looked different in those places. This source is one of the sources that produce the exact file.
 
-**Icons:** all 30 icons in `rsc/` were extracted from the original `cellautomata.rsc` and are the genuine 2003 files. Each one matches the checksum the original `.dmb` expects.
+**Icons:** all 30 icons in `icons/` were extracted from the original `cellautomata.rsc` and are the genuine 2003 images. On this branch they are saved in the modern BYOND icon format (the pictures, states and animations are unchanged); the files exactly as they were in 2003, which match the checksums the original `.dmb` expects, are on the `bitperfect` branch.
 
 **The `.rsc`:** compiling also produces a new `cellautomata.rsc`. The 30 files inside it are identical to the original's, but the `.rsc` file as a whole is not. The record order and timestamps differ, and the original also contains leftover space and older, deleted copies of some icons.
 

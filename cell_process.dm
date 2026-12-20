@@ -248,5 +248,5 @@
 	spawn(1) if(atmoalt) atmoalt:afterupdate()
 
 /turf
-	icon = 'turfs.dmi'
+	icon = 'icons/turfs.dmi'
 	var/updatecell

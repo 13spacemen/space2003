@@ -57,7 +57,7 @@
 
 /obj/door/icon_state = "door1"
 /obj/door/poddoor
-	icon = 'Door1.dmi'
+	icon = 'icons/Door1.dmi'
 	var/id = 1
 /obj/pod
 	var/id = 1
@@ -148,7 +148,7 @@
 /obj/computer/pod
 	var/id = 1
 /obj/computer/card
-	icon = 'stationobjs.dmi'
+	icon = 'icons/stationobjs.dmi'
 	density = 1
 /obj/computer/pod/verb/Launch(number as num)
 	set src in oview(1)
@@ -205,7 +205,7 @@
 			walk(src, turn(dir, 90), speed)
 
 /obj/computer/pod
-	icon = 'escapepod.dmi'
+	icon = 'icons/escapepod.dmi'
 
 	density = 1
 /obj/pod
@@ -249,7 +249,7 @@
 		view() << "\green<B> [usr] unloads [A] from [src]!</B>"
 
 /obj/pod
-	icon = 'escapepod.dmi'
+	icon = 'icons/escapepod.dmi'
 	dir = 8
 	density = 1
 	var/capacity

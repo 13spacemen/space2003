@@ -7,7 +7,7 @@
 
 /area/New()
 	..()
-	icon = 'alert.dmi'
+	icon = 'icons/alert.dmi'
 	layer = 10
 
 
@@ -52,7 +52,7 @@
 			return 0
 	return 1
 /obj/meteor
-	icon = 'meteor.dmi'
+	icon = 'icons/meteor.dmi'
 	var/steps
 	var/life = 50
 	var/hits = 3
@@ -165,7 +165,7 @@
 		opened = 0
 /obj/stool/chair/anchored = 1
 /obj/emcloset
-	icon = 'stationobjs.dmi'
+	icon = 'icons/stationobjs.dmi'
 	density = 1
 
 
@@ -200,7 +200,7 @@
 			M:anchored = 0
 			M:buckled = 0
 /obj/stool
-	icon = 'Icons.dmi'
+	icon = 'icons/Icons.dmi'
 	icon_state = "stool"
 /obj/item/weapon/clothing/verb/wear()
 	usr.UpdateClothing()
@@ -246,7 +246,7 @@
 		usr.wear_mask = null
 	..()
 /obj/item/weapon/clothing/mask/gasmask
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 	icon_state = "mask"
 /obj/item/weapon/clothing/mask/gasmask/drop()
 	set src in usr
@@ -268,7 +268,7 @@
 /obj/item/weapon/tank
 	var/maximum
 	var/gas
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 /obj/item/weapon/tank/attack(mob/M, mob/user)
 	..()
 	if(prob(60) && M:stat < 2)
@@ -339,7 +339,7 @@
 	maximum = 10000
 /obj/item/weapon/tank/throwspeed = 4
 /obj/firealarm
-	icon = 'items.dmi'
+	icon = 'icons/items.dmi'
 	icon_state = "firealarm"
 	var/detecting = 1
 	var/working = 1
@@ -425,10 +425,10 @@
 	var/T = loc
 	if(T) T:updatecell = 1
 	if(r_air || (r_engine || (r_access || r_lab)))
-		icon = 'security.dmi'
+		icon = 'icons/security.dmi'
 /obj/door/window
 	name = "interior door"
-	icon = 'windoor.dmi'
+	icon = 'icons/windoor.dmi'
 	opacity = 0
 	visible = 0
 /obj/door/window/Bumped(AM as mob|obj)
@@ -463,13 +463,13 @@
 /obj/door/window/attack_from(mob/attacker, target as mob|obj|turf|area)
 	return CheckExit(attacker, target)
 /obj/door/airlock
-	icon = 'Door1.dmi'
+	icon = 'icons/Door1.dmi'
 /obj/door/airlock/close()
 	..()
 	var/T = loc
 	if(T) T:firelevel = 0
 /obj/door/firedoor
-	icon = 'Door1.dmi'
+	icon = 'icons/Door1.dmi'
 	icon_state = "door0"
 	opacity = 0
 	density = 0
@@ -510,7 +510,7 @@
 
 
 /obj/door
-	icon = 'doors.dmi'
+	icon = 'icons/doors.dmi'
 /obj/door/New()
 	..()
 	var/T = loc
@@ -541,7 +541,7 @@
 	sleep(15)
 	operating = 0
 /obj/grille
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 	icon_state = "grille"
 	density = 1
 	var/health = 10
@@ -575,7 +575,7 @@
 		destroyed = 1
 		new /obj/item/weapon/rods(loc)
 /obj/window
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 	icon_state = "window"
 	density = 1
 	var/health = 14
@@ -649,7 +649,7 @@
 	var/o2tanks = 10
 	var/pltanks = 10
 /turf/station/wall
-	icon = 'wall.dmi'
+	icon = 'icons/wall.dmi'
 	opacity = 1
 	density = 1
 	var/state = 2
@@ -736,7 +736,7 @@
 
 /turf/station/floor
 	name = "floor"
-	icon = 'Icons.dmi'
+	icon = 'icons/Icons.dmi'
 	updatecell = 1
 /obj/dispenser/meteorhit()
 	for(, o2tanks > 0, o2tanks--)
@@ -764,7 +764,7 @@
 
 /obj/dispenser
 
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 	density = 1
 
 

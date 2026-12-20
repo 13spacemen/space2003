@@ -1,8 +1,8 @@
 
 /turf/station/shuttle
-	icon = 'shuttle.dmi'
+	icon = 'icons/shuttle.dmi'
 /obj/computer/shuttle
-	icon = 'shuttle.dmi'
+	icon = 'icons/shuttle.dmi'
 	icon_state = "shuttlecom"
 	density = 1
 	var/mob/authorized = list()
@@ -52,7 +52,7 @@
 	icon_state = "floor"
 	updatecell = 1
 /obj/shuttle/door
-	icon = 'shuttle.dmi'
+	icon = 'icons/shuttle.dmi'
 	icon_state = "door1"
 	opacity = 1
 	density = 1

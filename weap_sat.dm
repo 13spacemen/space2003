@@ -71,7 +71,7 @@
 	else
 		usr << "Unable to find- [topic]"
 /obj/computer/data
-	icon = 'weap_sat.dmi'
+	icon = 'icons/weap_sat.dmi'
 	icon_state = "computer"
 	density = 1
 /obj/laser/Bump()
@@ -82,4 +82,4 @@
 /obj/door
 	var/operating
 /obj/laser
-	icon = 'weap_sat.dmi'
+	icon = 'icons/weap_sat.dmi'

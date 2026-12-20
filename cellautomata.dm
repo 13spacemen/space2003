@@ -17,7 +17,7 @@ var/master_mode = "secret"
 /world/New()
 	..()
 	sleep(50)
-	plmaster = image(icon = 'plasma.dmi', icon_state = "onturf", layer = FLY_LAYER)
+	plmaster = image(icon = 'icons/plasma.dmi', icon_state = "onturf", layer = FLY_LAYER)
 	cellcontrol = new /datum/control/cellular()
 	cellcontrol:process()
 	sleep(600)

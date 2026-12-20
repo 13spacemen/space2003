@@ -2,7 +2,7 @@
 
 
 /obj/computer/sleep_console
-	icon = 'Cryogenic2.dmi'
+	icon = 'icons/Cryogenic2.dmi'
 	icon_state = "sleeperconsole"
 	density = 1
 	var/obj/machinery/sleeper/connected
@@ -21,7 +21,7 @@
 	if(connected)
 		connected:inject(usr)
 /obj/item/weapon/flasks
-	icon = 'Cryogenic2.dmi'
+	icon = 'icons/Cryogenic2.dmi'
 	var/oxygen = 0
 	var/plasma = 0
 	var/coolant = 0
@@ -46,7 +46,7 @@
 /obj/machinery/proc/orient_pipe(obj/pipes)
 /obj/machinery/proc/receive_substance(obj/substance, obj/machinery)
 /obj/machinery/pipes/flexipipe
-	icon = 'wire.dmi'
+	icon = 'icons/wire.dmi'
 	icon_state = "12"
 	var/line1
 	var/line2
@@ -80,7 +80,7 @@
 			if(M2:orient_pipe(src))
 				line2 = M2
 /obj/machinery/freezer
-	icon = 'Cryogenic2.dmi'
+	icon = 'icons/Cryogenic2.dmi'
 	icon_state = "freezer_0"
 	density = 1
 	var/connector
@@ -250,7 +250,7 @@
 /obj/machinery/freezer/New()
 	..()
 	var/O1 = new /obj/overlay()
-	O1:icon = 'Cryogenic2.dmi'
+	O1:icon = 'icons/Cryogenic2.dmi'
 	O1:icon_state = "canister connector_0"
 	O1:pixel_y = -16
 	overlays += O1
@@ -379,7 +379,7 @@
 
 /obj/machinery/cryo_cell/icon_state = "celltop"
 /obj/machinery/sleeper
-	icon = 'Cryogenic2.dmi'
+	icon = 'icons/Cryogenic2.dmi'
 
 	density = 1
 	var/occupant
@@ -525,12 +525,12 @@
 	..()
 	layer = 5
 	var/O1 = new /obj/overlay()
-	O1:icon = 'Cryogenic2.dmi'
+	O1:icon = 'icons/Cryogenic2.dmi'
 	O1:icon_state = "cellconsole"
 	O1:pixel_y = -32
 	O1:layer = 4
 	var/O2 = new /obj/overlay()
-	O2:icon = 'Cryogenic2.dmi'
+	O2:icon = 'icons/Cryogenic2.dmi'
 	O2:icon_state = "cellbottom"
 	O2:pixel_y = -32
 	pixel_y = 32
@@ -538,7 +538,7 @@
 	overlays += O1
 
 /obj/machinery/cryo_cell
-	icon = 'Cryogenic2.dmi'
+	icon = 'icons/Cryogenic2.dmi'
 
 	density = 1
 	var/occupant

@@ -1,5 +1,5 @@
 /turf/station/engine
-	icon = 'engine.dmi'
+	icon = 'icons/engine.dmi'
 /turf/station/engine/floor
 	icon_state = "floor"
 	updatecell = 1
@@ -41,7 +41,7 @@
 		world << "\red<B>Ejection Time in T-[timeleft] seconds!</B>"
 		resetting = 0
 		var/engine = locate(/area/engine)
-		engine:icon = 'alert.dmi'
+		engine:icon = 'icons/alert.dmi'
 		if(!engine:icon_state) engine:icon_state = "red"
 		else engine:icon_state = "blue-red"
 		status = 1
@@ -58,7 +58,7 @@
 /datum/engine_eject/proc/countdone()
 	status = -1
 	var/engine = locate(/area/engine)
-	engine:icon = 'alert.dmi'
+	engine:icon = 'icons/alert.dmi'
 	engine:icon_state = null
 	var/A = locate(/area/engine)
 	for(var/T as turf in A)
@@ -80,7 +80,7 @@
 		status = 0
 		world << "\red<B>Alert: Ejection Sequence for Engine Module has been disengaged!</B>"
 		var/engine = locate(/area/engine)
-		engine:icon = 'alert.dmi'
+		engine:icon = 'icons/alert.dmi'
 		if(engine:icon_state == "blue-red") engine:icon_state = "blue"
 		else engine:icon_state = null
 		for(var/obj/computer/engine/E in world)
@@ -95,7 +95,7 @@
 			world << "\red<B>[timeleft] seconds until engine ejection.</B>"
 		spawn(10) countdown()
 /obj/computer/engine
-	icon = 'enginecomputer.dmi'
+	icon = 'icons/enginecomputer.dmi'
 	density = 1
 /area/testlab3
 /area/testlab4

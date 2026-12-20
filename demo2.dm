@@ -11,7 +11,7 @@
 	gas:maximum = maximum
 
 /obj/canister
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 /obj/canister/proc/setdestroystate()
 /obj/canister/examine()
 	usr << "\blue Oxygen in tank:[gas:oxygen] Plasma in tank:[gas:plasma] Co2 in tank:[gas:co2]"
@@ -113,7 +113,7 @@
 
 
 /obj/computer/atmosphere
-	icon = 'turfs.dmi'
+	icon = 'icons/turfs.dmi'
 	density = 1
 /obj/computer/atmosphere/proc/returnarea()
 /obj/computer/atmosphere/anchored = 1

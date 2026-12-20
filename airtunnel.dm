@@ -50,15 +50,15 @@
 
 
 /turf/station/airtunnel
-	icon = 'airtunnel.dmi'
+	icon = 'icons/airtunnel.dmi'
 /obj/computer/airtunnel
 	name = "Air Tunnel Alert"
-	icon = 'airtunnel.dmi'
+	icon = 'icons/airtunnel.dmi'
 	icon_state = "console1"
 	var/status = 1
 /obj/computer/airtunnel/primary
 	name = "Air Tunnel Controller"
-	icon = 'airtunnelcomputer.dmi'
+	icon = 'icons/airtunnelcomputer.dmi'
 	density = 1
 /obj/computer/airtunnel/primary/verb/toggletunnel()
 	set src in oview(1)

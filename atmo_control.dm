@@ -1,6 +1,6 @@
 
 /obj/machinery/meter
-	icon = 'pipes.dmi'
+	icon = 'icons/pipes.dmi'
 	icon_state = "meter"
 	var/target
 	anchored = 1
@@ -27,7 +27,7 @@
 /obj/machinery/pipes/anchored = 1
 
 /obj/machinery/pipes
-	icon = 'pipes.dmi'
+	icon = 'icons/pipes.dmi'
 	var/gas
 	var/capacity = 30000
 	var/node1
@@ -132,7 +132,7 @@
 			manual = 1
 
 /obj/station/atmoalter/fullairsiphon
-	icon = 'turfs.dmi'
+	icon = 'icons/turfs.dmi'
 	icon_state = "siphon:0"
 /obj/station/atmoalter/fullairsiphon/New()
 	..()
@@ -153,7 +153,7 @@
 			else
 				siphon(abs(difference))
 /obj/station/atmoalter/fullairsiphon/air_vent
-	icon = 'aircontrol.dmi'
+	icon = 'icons/aircontrol.dmi'
 	icon_state = "vent"
 	density = 0
 /obj/station/atmoalter/fullairsiphon/air_vent/New()
@@ -163,7 +163,7 @@
 
 
 /obj/station/atmoalter/scrubbers/air_filter
-	icon = 'aircontrol.dmi'
+	icon = 'icons/aircontrol.dmi'
 	icon_state = "vent"
 	density = 0
 /obj/station/atmoalter/scrubbers/air_filter/New()
@@ -186,5 +186,5 @@
 			release(1000000 - contain, 1)
 
 /obj/station/atmoalter/scrubbers
-	icon = 'turfs2.dmi'
+	icon = 'icons/turfs2.dmi'
 	icon_state = "siphon:0"
