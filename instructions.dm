@@ -29,6 +29,12 @@
 	if(href == "help")
 		show_help()
 		return
+	if(href == "guide")
+		show_guide()
+		return
+	if(href == "changelog")
+		show_changelog()
+		return
 	..()
 
 /client/proc/show_help()
@@ -55,7 +61,9 @@ emergency shuttle arrives and leaves. Survive, do your job, and get off the stat
 <li><b>Pull</b> - right-click an object or person and choose <i>pull</i>; click the pull icon
  in the bottom bar to let go.</li>
 <li><b>Throw</b> - right-click an item you carry and choose <i>throw</i>. It flies the way you face.</li>
-<li><b>who</b> lists the players online. <b>changelog</b> shows what has changed since the 2003 version.</li>
+<li><b>who</b> lists the players online. </li>
+<li><b>changelog</b> shows what has changed since the 2003 version.</li>
+<li><b>guide</b> opens the full player guide, with every item, machine and number explained.</li>
 </ul>
 
 <h3>Status icons (right side of the screen)</h3>
@@ -76,10 +84,11 @@ The <b>Status</b> tab shows the time left until the shuttle arrives and your tan
  off the area. A fire suit and gas mask protect you from fire and plasma.</li>
 <li>Hurt players can be healed in the sleeper or the cryo cell in medical.</li>
 </ul>
+For much more, read the <a href="?guide">full player guide</a>.
 
 <h3>Your ID card and job</h3>
-When the round starts everyone gets a job and an ID card. <b>Wear</b> your ID card
-(right-click it, <i>wear</i>) or doors will not open for you. The numbers on the card are
+When the round starts everyone gets a job and an ID card. To open a door, <b>equip</b> your
+ID card (double-click it in your Inventory) and double-click the door. The numbers on the card are
 your access levels: <i>general&gt;lab-engine-air</i>.
 
 <h3>Game modes</h3>

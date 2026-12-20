@@ -120,3 +120,12 @@ var/base_status
 
 /client/proc/show_changelog()
 	src << browse('changelog.html', "window=changelog;size=600x640")
+
+// --- Player guide -----------------------------------------------------------
+
+/client/verb/guide()
+	set desc = "Open the full player guide"
+	show_guide()
+
+/client/proc/show_guide()
+	src << browse('guide.html', "window=guide;size=720x760")

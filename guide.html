@@ -1,0 +1,633 @@
+<html><head><title>Player Guide</title>
+<style>
+body { font-family: Verdana, sans-serif; font-size: 12px; margin: 12px; }
+h2 { margin-bottom: 4px; }
+h3 { margin-top: 22px; border-bottom: 1px solid #999; padding-bottom: 2px; }
+h4 { margin-bottom: 4px; }
+table { border-collapse: collapse; margin: 6px 0 10px 0; }
+th, td { border: 1px solid #aaa; padding: 3px 6px; text-align: left; vertical-align: top; font-size: 12px; }
+th { background: #e4e4e4; }
+.toc a { text-decoration: none; }
+.flow { font-weight: bold; }
+</style>
+</head>
+<body>
+<h2>Space Station 13 - Player Guide</h2>
+Everything you need to know to survive a round, with the real numbers the game uses.
+Time is in seconds; gas amounts are plain units, and a normal room holds 1,000 units of oxygen per tile.
+
+<div class="toc">
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#controls">Controls and interface</a></li>
+<li><a href="#modes">Game modes and the round</a></li>
+<li><a href="#jobs">Jobs, ID cards and access</a></li>
+<li><a href="#health">Health and damage</a></li>
+<li><a href="#air">Atmosphere</a></li>
+<li><a href="#gear">Breathing gear</a></li>
+<li><a href="#medicine">Medicine</a></li>
+<li><a href="#items">Items and combat</a></li>
+<li><a href="#building">Construction and repair</a></li>
+<li><a href="#machines">Station machinery</a></li>
+<li><a href="#escape">Escaping</a></li>
+<li><a href="#talking">Talking</a></li>
+<li><a href="#death">Death and watching</a></li>
+<li><a href="#quirks">Quirks worth knowing</a></li>
+</ol>
+</div>
+
+<!-- ===================================================================== -->
+<h3><a name="overview"></a>1. Overview</h3>
+You are a member of the research staff on Space Station 13. A round ends when the emergency
+shuttle arrives and leaves. Your goal is to survive and get off the station.
+<ul>
+<li><b>Air.</b> Every floor tile holds oxygen, plasma and CO2. Gas spreads between tiles, rushes out
+ through holes into space and pushes loose objects (and people) as it goes. Plasma is poisonous and
+ flammable, and fire burns through oxygen.</li>
+<li><b>Your body.</b> You have 100 health and four kinds of damage: suffocation, toxin, burn and brute.
+ At 20 health or less you pass out, below 0 you slowly bleed out, and at -10 you die.</li>
+<li><b>Access.</b> Your ID card has four access numbers. A door opens only if every number on your card
+ is at least the number the door needs.</li>
+<li><b>Items.</b> You <i>equip</i> one item and <i>double-click</i> things to use it on them. That is how
+ you fight, heal, build, repair and open doors.</li>
+<li><b>The round.</b> After a lobby minute, everyone gets a job and an ID card, the game mode starts its
+ clock, and the shuttle comes at the end of it.</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h3><a name="controls"></a>2. Controls and interface</h3>
+<h4>Keys</h4>
+<table>
+<tr><th>Key</th><th>What it does</th></tr>
+<tr><td>Arrow keys</td><td>Move one tile. Diagonal keys do nothing.</td></tr>
+<tr><td>Tab</td><td>Turn hotkey mode on or off (also in the File menu). Your choice is remembered.</td></tr>
+<tr><td>W A S D</td><td>Move, in hotkey mode only.</td></tr>
+<tr><td>T</td><td>Open a box to talk, in hotkey mode only.</td></tr>
+<tr><td>F1</td><td>BYOND options.</td></tr>
+<tr><td>F2 / Shift+F2</td><td>Screenshot (automatic / choose where to save).</td></tr>
+</table>
+With hotkey mode off, keys go to the command bar, where you type commands such as <tt>say "hello"</tt>.
+
+<h4>Mouse</h4>
+<ul>
+<li><b>Right-click</b> anything next to you, or in your Inventory tab, to see its actions: get, drop,
+ pull, open, wear, throw and so on. Most actions need you within 1 tile.</li>
+<li><b>Double-click an item in your inventory</b> to equip it. It is marked "equipped". You can have only
+ one item equipped. While one is, double-clicking another inventory item uses the equipped item on it
+ (that is how a syringe draws from a bottle).</li>
+<li><b>Double-click something next to you</b> to use your equipped item on it: hit a person, heal them,
+ open a door with your ID card, weld a wall, put an item on a table. With nothing equipped, double-clicking
+ does nothing.</li>
+<li><b>Click</b> some items to use them: the fire extinguisher sprays, the gas analyzer reads the air,
+ paper opens to read (from up to 2 tiles), a pipe meter shows its reading (from up to 3 tiles).</li>
+</ul>
+
+<h4>Moving things</h4>
+<ul>
+<li><b>Pushing:</b> walk into a loose object or person to push them one tile.</li>
+<li><b>Pulling:</b> right-click a loose object or person and choose <i>pull</i>. It follows you. Click the pull
+ icon in the bottom bar, or use <i>removepull</i>, to let go. Anchored things (machines, doors, chairs)
+ cannot be pulled.</li>
+<li><b>Unequip:</b> the unequip button in the bottom bar, or the <i>unequip</i> command.</li>
+</ul>
+
+<h4>The screen</h4>
+The map shows 15 by 15 tiles. Status icons run down the right edge; a bar runs along the bottom.
+<table>
+<tr><th>Icon</th><th>Where</th><th>Meaning</th></tr>
+<tr><td>Internals</td><td>Right, top</td><td>Lit while you breathe from a tank; a warning state when it runs low. Click it to stop.</td></tr>
+<tr><td>Oxygen</td><td>Right</td><td>Flashes when you cannot breathe: too little oxygen, too much CO2, or an empty tank.</td></tr>
+<tr><td>Toxin</td><td>Right</td><td>Flashes when you are breathing plasma.</td></tr>
+<tr><td>Fire</td><td>Right</td><td>Flashes when you are burning.</td></tr>
+<tr><td>Health</td><td>Right, bottom</td><td>Six states: full (100), 75+, 50+, above 20, 20 or less, dead.</td></tr>
+<tr><td>Pull</td><td>Bottom</td><td>Lit while you are pulling something. Click to let go.</td></tr>
+<tr><td>Unequip</td><td>Bottom</td><td>Click to unequip your item.</td></tr>
+</table>
+When you are knocked out or dead, the screen goes black.
+
+<h4>Side panels</h4>
+<ul>
+<li><b>Status</b> shows the time until the shuttle (ETA) and, while you are on internals, your tank's oxygen and plasma.</li>
+<li><b>Inventory</b> lists what you carry. Labels show each item's state: <i>equipped</i>, <i>wearing</i>,
+ a tank's gas, a welder's fuel, a radio's frequency, an extinguisher's water.</li>
+</ul>
+
+<h4>Commands</h4>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><tt>say</tt></td><td>Talk to everyone who can see you.</td></tr>
+<tr><td><tt>who</tt></td><td>List the players online.</td></tr>
+<tr><td><tt>guide</tt></td><td>Open this guide.</td></tr>
+<tr><td><tt>changelog</tt></td><td>Show what this server changed from the 2003 version.</td></tr>
+<tr><td><tt>hotkey-mode</tt></td><td>Same as Tab.</td></tr>
+<tr><td><tt>examine</tt></td><td>Show an object's description (after "To be implemented").</td></tr>
+<tr><td><tt>change_gender</tt></td><td>Switch between the male and female sprite. Only works when no one else can see you.</td></tr>
+<tr><td><tt>countobj</tt></td><td>Count the objects in the world.</td></tr>
+<tr><td><tt>watch</tt>, <tt>abandon_mob</tt></td><td>For dead players; see <a href="#death">Death and watching</a>.</td></tr>
+</table>
+
+<!-- ===================================================================== -->
+<h3><a name="modes"></a>3. Game modes and the round</h3>
+Every round runs on one clock: 10 minutes until the shuttle in Traitor and Meteor, 40 minutes in
+Extended, then 3 more minutes once it docks.
+
+<h4>How a round runs</h4>
+<p class="flow">Lobby (60 s) &rarr; Jobs and ID cards &rarr; Mode clock (10 or 40 min) &rarr; Shuttle docks (3 min to board) &rarr; Shuttle leaves, results &rarr; Reboot (30 s) &rarr; next round</p>
+<ol>
+<li><b>Lobby.</b> The round starts 60 seconds after the server starts. If nobody is online, it waits for someone.</li>
+<li><b>Jobs.</b> The mode is announced, then every connected player gets a job and an ID card.</li>
+<li><b>The mode's clock runs.</b> The Status panel counts down to the shuttle.</li>
+<li><b>The shuttle docks</b> at the station's shuttle airlock. You have 3 minutes to get on.</li>
+<li><b>The shuttle leaves</b> with everyone standing on it. The results are announced.</li>
+<li><b>Reboot</b> 30 seconds later, and a new round begins.</li>
+</ol>
+If every connected player is dead, the game announces "Everyone is dead! Resetting in 30 seconds!" and skips to the end.
+
+<h4>The modes</h4>
+<table>
+<tr><th>Mode</th><th>Shuttle after</th><th>Meteors</th><th>How it ends</th></tr>
+<tr><td>Traitor</td><td>10 min</td><td>After the first 2 minutes, a 1% chance of a meteor every second.</td><td>One player is secretly the traitor. The traitor wins only by being alive, awake, and the only living player on the shuttle when it leaves.</td></tr>
+<tr><td>Meteor</td><td>10 min</td><td>After the first minute, a meteor every second.</td><td>The survivors are listed.</td></tr>
+<tr><td>Extended</td><td>40 min</td><td>A 2% chance of a meteor every second, all round.</td><td>The survivors are listed. Dead players can come back with <tt>abandon_mob</tt>.</td></tr>
+<tr><td>Secret</td><td>10 min</td><td>As the mode picked.</td><td>Traitor or Meteor, picked at random. You are only told it is Secret.</td></tr>
+</table>
+
+<h4>Traitor rules</h4>
+<ul>
+<li>The traitor is picked at random and told "You are the traitor." No one else is told who it is.</li>
+<li>When the shuttle leaves, the traitor <b>wins</b> if they stand on a shuttle tile, conscious, and no
+ other living player is conscious on a shuttle tile. Otherwise the staff win. The traitor's name is revealed either way.</li>
+<li>An unconscious player on the shuttle does not stop the traitor; a conscious one does.</li>
+</ul>
+
+<h4>End-of-round results (Meteor and Extended)</h4>
+<table>
+<tr><th>Result</th><th>Condition</th></tr>
+<tr><td>Made it to the shuttle / left on the shuttle</td><td>Standing on a shuttle tile.</td></tr>
+<tr><td>Made it to / fled on an escape pod</td><td>Inside an escape pod.</td></tr>
+<tr><td>Is alive / decided to stay on the station</td><td>Anywhere else.</td></tr>
+</table>
+
+<h4>Meteors</h4>
+Meteors appear at the station's east edge and fly west, drifting north or south. After 7 steps they
+start <i>flaming</i>. A meteor breaks after hitting 3 things, or after 50 steps.
+<table>
+<tr><th>Target</th><th>Effect</th></tr>
+<tr><td>Person</td><td>30 brute damage; a flaming meteor adds 40 burn.</td></tr>
+<tr><td>Wall</td><td>Flaming only: the wall becomes a girder (2 metal sheets fall out, air passes). A second flaming hit has a 20% chance to knock it down to floor.</td></tr>
+<tr><td>Window</td><td>Shatters into 3 to 5 shards.</td></tr>
+<tr><td>Grille</td><td>Flaming only: 1 damage.</td></tr>
+<tr><td>Door</td><td>Opens it.</td></tr>
+<tr><td>Computer</td><td>Breaks it for the rest of the round.</td></tr>
+<tr><td>Canister</td><td>Bursts it, dumping all its gas.</td></tr>
+<tr><td>Tank Storage Unit</td><td>Dumps all its tanks on the floor.</td></tr>
+<tr><td>Table, rack</td><td>Flaming only: broken, no longer blocks movement.</td></tr>
+<tr><td>Emergency closet</td><td>Flaming only: destroyed; whoever is inside falls out.</td></tr>
+</table>
+A flaming meteor heats every tile it crosses. On a tile with at least 5 units of plasma, that starts a fire.
+
+<!-- ===================================================================== -->
+<h3><a name="jobs"></a>4. Jobs, ID cards and access</h3>
+Your ID card decides which doors open for you. Its four numbers are written as
+<b>general&gt;lab-engine-air</b>, for example <tt>2&gt;1-2-0</tt>.
+
+<h4>How jobs are handed out</h4>
+When the round starts, players are taken in random order. <b>The first one is always the Captain.</b>
+Everyone after that gets a random job from the ones still left.
+<table>
+<tr><th>Job</th><th>Slots</th><th>Access</th><th>Duties</th></tr>
+<tr><td>Captain</td><td>1</td><td>5&gt;5-5-5</td><td>Highest rank, access everywhere. Can change anyone's ID card. Assigns positions, inspects the station.</td></tr>
+<tr><td>Head of Research</td><td>1</td><td>4&gt;5-2-2</td><td>Coordinates all research and moderates equipment use.</td></tr>
+<tr><td>Head of Personell</td><td>1</td><td>3&gt;4-2-2</td><td>Assigns jobs and access levels; commands Security. Can change anyone's ID card.</td></tr>
+<tr><td>Atmospheric Technician</td><td>1</td><td>3&gt;0-0-4</td><td>Runs atmospheric control; keeps the air breathable.</td></tr>
+<tr><td>Security Officer</td><td>2</td><td>3&gt;0-0-0</td><td>Keeps the peace, assists others, repairs damage. Gets no weapon.</td></tr>
+<tr><td>Engineer</td><td>2</td><td>2&gt;1-2-0</td><td>Runs the engine, prevents engine fires, maintains orbit.</td></tr>
+<tr><td>Station Technician</td><td>1</td><td>2&gt;0-2-3</td><td>Keeps station systems working; works with the Atmospheric Technician.</td></tr>
+<tr><td>Medical Researcher</td><td>1</td><td>2&gt;5-0-0</td><td>Keeps experiments safe; researches medical uses of materials.</td></tr>
+<tr><td>Toxin Researcher</td><td>2</td><td>2&gt;5-0-0</td><td>Studies plasma and makes sure it is handled properly.</td></tr>
+<tr><td>Research Technician</td><td>1</td><td>2&gt;3-0-0</td><td>Hands-on research assistant.</td></tr>
+<tr><td>Medical Doctor</td><td>1</td><td>2&gt;0-0-0</td><td>Heals the wounded, looks after medical supplies.</td></tr>
+<tr><td>Researcher's Assistant</td><td>any</td><td>1&gt;1-0-0</td><td>Assists researchers, cleans the labs, prepares materials.</td></tr>
+</table>
+<b>Joining late:</b> if you join after the round has started, you get a Researcher's Assistant card.<br>
+<b>More than 14 players:</b> players past the 14th get a card with no job and blank access (treated as 0).
+
+<h4>Using your card on doors</h4>
+A door opens only if <b>every</b> number on your card is at least as high as the door needs.
+<ul>
+<li><b>Doors and airlocks:</b> equip your ID card and double-click the door. The same action closes an open door.</li>
+<li><b>Interior glass doors:</b> just walk into them. Public ones open for anyone and close after 5 seconds.
+ Secured ones check your card and stay open until someone with access walks into them again.</li>
+<li>If your card is too low: "[card] does not have the sufficient access level."</li>
+</ul>
+The name others see on you comes from your worn ID card.
+
+<h4>Changing a card: the Identification Computer</h4>
+<ol>
+<li>Equip the card to change, double-click the computer and choose <b>Insert</b>.</li>
+<li>The Captain or Head of Personell equips their own card, double-clicks the computer and chooses <b>Scan</b>.</li>
+<li>They enter the name, the four access numbers, and the job title.</li>
+<li>The card pops out onto the floor, renamed.</li>
+</ol>
+Right-click the computer and choose <i>eject</i> to take an inserted card back out.
+
+<!-- ===================================================================== -->
+<h3><a name="health"></a>5. Health and damage</h3>
+You start with 100 health. You pass out at 20 or less, start bleeding out below 0, and die at -10.
+<table>
+<tr><th>Damage</th><th>Comes from</th><th>Healed by</th></tr>
+<tr><td>Suffocation</td><td>No oxygen, too much CO2, an empty tank, bleeding out</td><td>Breathing good air, the sleeper, the cryo cell</td></tr>
+<tr><td>Toxin</td><td>Breathing plasma, toxin injections</td><td>Anti-toxin (toxin kits), the cryo cell</td></tr>
+<tr><td>Burn</td><td>Fire, flaming meteors, a lit welder</td><td>Ointment, the cryo cell</td></tr>
+<tr><td>Brute</td><td>Weapons, thrown objects, meteors</td><td>Bruise packs, the cryo cell</td></tr>
+</table>
+<ul>
+<li>While you are knocked out, bad air hurts you only a fifth as much. Fire hurts just as much.</li>
+<li>In good air, with health 0 or above, you recover suffocation damage: 1 a second while it is 10 or
+ more, then the rest at once. <b>No other damage heals by itself.</b></li>
+</ul>
+<table>
+<tr><th>Health</th><th>State</th></tr>
+<tr><td>above 20</td><td>Awake, unless something knocked you out.</td></tr>
+<tr><td>20 or less</td><td>Unconscious until someone heals you above 20.</td></tr>
+<tr><td>below 0</td><td>Unconscious and bleeding out: 1 health a second. Rejuvenation stops this. Bandages and ointment stop working.</td></tr>
+<tr><td>-10 or less</td><td>Dead.</td></tr>
+</table>
+<b>Knockouts:</b> some blunt weapons knock people out for 10 to 120 seconds. Sleep toxin knocks out
+for 12 seconds per unit; rejuvenation wakes people up.<br>
+<b>Rejuvenation</b> is a chemical in the blood that drains 1 unit a second. While you have any, you do
+not bleed out. It does not heal you; it buys time.
+
+<!-- ===================================================================== -->
+<h3><a name="air"></a>6. Atmosphere</h3>
+A normal tile holds 1,000 oxygen, and you start choking at 900 or less. Any hole to space is an emergency within seconds.
+<table>
+<tr><th>Gas</th><th>Normal</th><th>Harmful when</th><th>Damage</th></tr>
+<tr><td>Oxygen</td><td>1,000</td><td>900 or less</td><td>5 suffocation a second</td></tr>
+<tr><td>CO2</td><td>0</td><td>200 or more</td><td>5 suffocation a second</td></tr>
+<tr><td>Plasma</td><td>0</td><td>over 150</td><td>5 toxin a second (4.5 with a gas mask, up to 400 plasma)</td></tr>
+</table>
+Plasma over 200 shows as a purple haze. Space has no gas at all. A gas mask alone barely helps against
+plasma; breathe from a tank instead. While on a tank, the room's air does not affect your breathing.
+
+<h4>How gas moves</h4>
+<ul>
+<li><b>Breathing</b> uses about 10 oxygen and adds 10 CO2 to your tile every second. A crowded, sealed room slowly goes bad.</li>
+<li><b>Spreading.</b> Every 2 seconds each tile evens out its gas with its open neighbours. Walls, closed doors and windows block it.</li>
+<li><b>Wind.</b> Where the difference to a neighbour is 20 or more, loose objects weighing no more than the
+ difference are pushed toward it. People weigh 35, canisters 50, tanks 25, most items 20. Near a hole to
+ space, people are blown out. Buckling into a chair keeps you in place.</li>
+<li><b>CO2 cancels plasma:</b> where both are present, they cancel out and turn into oxygen.</li>
+</ul>
+
+<h4>Breaches</h4>
+Space never fills up, so an opening to space drains the rooms connected to it. Causes: a wall turned into
+a girder, a floor burnt away, an airlock open to space, the air tunnel switched off, a broken window.
+Fix it by closing the hole (rebuild the wall, lay a floor tile, close the door), then let the vents refill the room.
+
+<h4>Fire</h4>
+<ul>
+<li>A tile catches fire if its <i>fire level</i> is 10 or more, or a neighbour's is 100 or more. A burning tile's fire level is its oxygen plus its plasma.</li>
+<li>While the fire level is 100 or more, each burn burns 50 oxygen into 25 CO2, plus 10 plasma. Normal air can burn on its own; plasma makes it worse.</li>
+<li>Fires are started by plasma: a lit welder, a flaming meteor or the engine igniter only ignite tiles that have plasma on them.</li>
+<li>Put fire out with a fire extinguisher, by closing airlocks or fire doors on it, or by letting it run out of oxygen and plasma.</li>
+</ul>
+<table>
+<tr><th>Fire hits</th><th>Effect</th></tr>
+<tr><td>People</td><td>10 burn a second. A fire suit lowers it to 2.5; a fire suit plus a gas mask to 0.</td></tr>
+<tr><td>Floor</td><td>A hot fire (level 300+) eats the floor. After about 2 to 3 minutes it is destroyed and becomes space.</td></tr>
+<tr><td>Canisters</td><td>Burst almost at once and dump all their gas. A plasma canister turns a small fire into a disaster.</td></tr>
+<tr><td>Fire alarms</td><td>If fire reaches an alarm's tile, it sounds the alarm for the whole area.</td></tr>
+</table>
+Air alarm panels on walls light up when their tile has less than 900 oxygen and more than 200 CO2.
+
+<!-- ===================================================================== -->
+<h3><a name="gear"></a>7. Breathing gear</h3>
+A full oxygen tank lasts only 100 seconds, so use it to cross bad air, not to live in it.
+<table>
+<tr><th>Item</th><th>Notes</th></tr>
+<tr><td>Gas mask</td><td><i>wear</i> / <i>remove</i>. Needed to breathe from a tank. Found in emergency closets.</td></tr>
+<tr><td>Oxygen tank</td><td>20,000 oxygen. Emergency closets and Tank Storage Units.</td></tr>
+<tr><td>Plasma tank</td><td>10,000 plasma. Tank Storage Units. Do not breathe it.</td></tr>
+<tr><td>Fire suit</td><td><i>wear</i>. Protects against fire, not against bad air.</td></tr>
+</table>
+
+<h4>Breathing from a tank</h4>
+<ol>
+<li>Wear a gas mask.</li>
+<li>Right-click a tank in your inventory and choose <i>setinternal</i>.</li>
+<li>To stop, click the internals icon or use <i>removeinternal</i> on the tank.</li>
+</ol>
+You use 200 units a second. When fewer than 200 are left you start to suffocate (and take toxin damage
+too), so switch back to room air or a fresh tank in time. Never breathe from a tank with plasma in it.
+Dropping the tank or the mask turns internals off.<br>
+<b>Refill a tank:</b> equip it and double-click an oxygen canister. (A plasma canister fills it with plasma.)
+
+<h4>Fire protection</h4>
+<table>
+<tr><th>Fire level</th><th>No suit</th><th>Fire suit</th><th>Fire suit + gas mask</th></tr>
+<tr><td>100 or less</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>over 100</td><td>10 a second</td><td>2.5 a second</td><td>0</td></tr>
+<tr><td>over 100,000</td><td>10 a second</td><td>10 a second</td><td>10 a second</td></tr>
+</table>
+A normal burning room is around 1,000, so a fire suit and a mask make you fireproof in almost every fire.<br>
+<b>Dressing someone:</b> equip a mask or suit and double-click an unconscious person.
+
+<!-- ===================================================================== -->
+<h3><a name="medicine"></a>8. Medicine</h3>
+Bandages and ointment fix someone who is still conscious. Anyone below 0 health needs rejuvenation to stop
+the bleeding and the cryo cell to heal. To treat someone, equip the item and double-click them; double-click yourself to treat yourself.
+<table>
+<tr><th>Kit</th><th>Contents (take out with <i>remove</i>)</th></tr>
+<tr><td>First-Aid</td><td>10 bruise packs, 2 ointments, 1 toxin kit, 1 health analyzer</td></tr>
+<tr><td>Fire First Aid</td><td>10 ointments, 1 health analyzer</td></tr>
+<tr><td>Toxin First Aid</td><td>7 toxin kits, 1 health analyzer</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Heals</th><th>Notes</th></tr>
+<tr><td>Bruise pack</td><td>Up to 60 brute</td><td>Only if the patient has 0 health or more. Used up.</td></tr>
+<tr><td>Ointment</td><td>Up to 40 burn</td><td>Only if the patient has 0 health or more. Used up.</td></tr>
+<tr><td>Toxin kit</td><td>Up to 60 toxin</td><td>A syringe of 15 anti-toxin. Only if the patient has 0 health or more.</td></tr>
+<tr><td>Health analyzer</td><td>-</td><td>Shows health, the four damages (suffocation-toxin-burn-brute) and rejuvenation.</td></tr>
+</table>
+
+<h4>Syringes and bottles</h4>
+A syringe holds 15 units; bottles hold 50. To fill: equip the bottle and double-click the syringe in your
+inventory (5 units each time). To inject: equip the syringe and double-click the patient. All of it goes in at once.
+<table>
+<tr><th>Chemical</th><th>Effect per unit</th></tr>
+<tr><td>Anti-toxin</td><td>Heals 4 toxin (if health is 0 or more)</td></tr>
+<tr><td>Toxin</td><td>Deals 4 toxin damage</td></tr>
+<tr><td>Sleep toxin</td><td>Knocks out for 12 seconds; stacks</td></tr>
+<tr><td>Rejuvenation</td><td>3 units of rejuvenation in the blood; wakes the patient</td></tr>
+</table>
+The toxin and sleep toxin bottles look alike. Check the name before you inject.
+
+<h4>Sleeper</h4>
+<ul>
+<li><i>move_inside</i> to get in, or pull someone next to it and use <i>place_inside</i>. <i>eject</i> takes them out.</li>
+<li>Inside, the patient is safe from the room's air, heals 1 suffocation a second (above 0 health), is kept
+ asleep and does not bleed out. It does not heal toxin, burn or brute.</li>
+<li>The <b>sleeper console</b> next to it: <i>check</i> shows the patient's state; <i>rejuvenate</i> gives them 60 rejuvenation.</li>
+</ul>
+
+<h4>Cryo cell</h4>
+The cryo cell heals every kind of damage, even on a dying patient, but needs a cold mix of oxygen and
+plasma from the freezer next to it. Each second:
+<table>
+<tr><th>Condition</th><th>Effect</th></tr>
+<tr><td>Oxygen in the cell</td><td>Heals 1 suffocation.</td></tr>
+<tr><td>Cell below 0 degrees with plasma</td><td>Heals 1 each of toxin, burn and brute. Keeps the patient asleep.</td></tr>
+<tr><td>Patient below 0 health, cell not cold or no plasma</td><td>Nothing.</td></tr>
+</table>
+<i>move_inside</i> / <i>place_inside</i> to get in; <i>move_eject</i>, or any direction key from inside, to get out.
+<i>console_check</i> shows temperature, plasma, oxygen and the patient's state.
+
+<h4>Freezer</h4>
+It holds three flasks: oxygen (500), coolant (1,000) and plasma (500).
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><tt>toggle_switch</tt></td><td>Cooling on or off.</td></tr>
+<tr><td><tt>alter_coolant</tt></td><td>Coolant per second, 0 to 10. Each unit cools by 5 degrees, but the freezer warms 5 degrees a second.</td></tr>
+<tr><td><tt>turn_valve</tt></td><td>Sends 1 oxygen and/or 1 plasma per second to the cryo cell.</td></tr>
+<tr><td><tt>alter_stat</tt></td><td>Which chemicals to send: none, oxygen, plasma, or both.</td></tr>
+<tr><td><tt>check</tt>, <tt>remove</tt></td><td>Show status; take a flask out.</td></tr>
+</table>
+<b>To run the cryo cell:</b> set coolant to 2 or more, turn cooling and the valve on, and wait until
+<i>console_check</i> shows the cell below 0. Then put the patient in.
+
+<!-- ===================================================================== -->
+<h3><a name="items"></a>9. Items and combat</h3>
+<ul>
+<li><i>get</i> picks up an item within 1 tile; <i>drop</i> puts it down. There is no carrying limit.</li>
+<li>To put an item on a table or rack, equip it and double-click the table.</li>
+<li>To take something from a person, they must be unconscious: right-click them and choose <i>remove</i>.</li>
+</ul>
+<h4>Attacking</h4>
+Equip an item and double-click the person next to you. You cannot attack through a window or a closed glass door.
+<table>
+<tr><th>Item</th><th>Damage</th><th>Type</th><th>Knockout chance</th></tr>
+<tr><td>Fire extinguisher</td><td>17</td><td>Brute</td><td>-</td></tr>
+<tr><td>Welding tool, lit</td><td>15</td><td>Burn</td><td>-</td></tr>
+<tr><td>Toolbox</td><td>8</td><td>Brute</td><td>30%</td></tr>
+<tr><td>Floor tile</td><td>6</td><td>Brute</td><td>-</td></tr>
+<tr><td>Gas tank</td><td>5</td><td>Brute</td><td>60%</td></tr>
+<tr><td>Wrench</td><td>5</td><td>Brute</td><td>30%</td></tr>
+<tr><td>Screwdriver</td><td>5</td><td>Brute</td><td>-</td></tr>
+<tr><td>Glass shard</td><td>4 (sometimes 15)</td><td>Brute</td><td>-</td></tr>
+<tr><td>Welding tool, unlit</td><td>3</td><td>Brute</td><td>30%</td></tr>
+</table>
+A knockout lasts 10 to 120 seconds.
+
+<h4>Throwing</h4>
+Right-click an item you carry and choose <i>throw</i>. It flies the way you face and hurts the first person it hits.
+Light things (paper, bandages, bottles) fly far; tanks only a few tiles.
+<table>
+<tr><th>Item</th><th>Throw damage</th></tr>
+<tr><td>Metal rods</td><td>20</td></tr>
+<tr><td>Metal sheet</td><td>14</td></tr>
+<tr><td>Gas tank, glass shard</td><td>10</td></tr>
+<tr><td>Wrench, floor tile, glass sheet</td><td>7</td></tr>
+<tr><td>Screwdriver, welding tool</td><td>5</td></tr>
+</table>
+
+<h4>Tools</h4>
+<table>
+<tr><th>Tool</th><th>Used for</th></tr>
+<tr><td>Welding tool</td><td><i>weld</i> turns it on and off. Lit, each use costs 1 fuel. Takes walls apart, welds closets shut, turns glass shards into glass sheets. 20 fuel; face a welding fuel tank and use <i>refillfuel</i>.</td></tr>
+<tr><td>Wrench</td><td>Takes girders down to floor; dismantles tables and racks.</td></tr>
+<tr><td>Screwdriver</td><td>Fastens and unfastens windows and grilles.</td></tr>
+<tr><td>Wirecutters</td><td>Cuts a grille apart; disconnects or reconnects a fire alarm's detector.</td></tr>
+<tr><td>Fire extinguisher</td><td>20 shots. Equip it and click it (or <i>extinguish</i>) to spray water ahead of you. Water puts out fire.</td></tr>
+<tr><td>Gas analyzer</td><td>Click it in your inventory (or <i>use</i>) to read your tile's oxygen, plasma and CO2.</td></tr>
+</table>
+A <b>toolbox</b> holds a screwdriver, wrench, welding tool, radio, gas analyzer, extinguisher and wirecutters.
+Use <i>remove</i> to take one out; double-click the toolbox with an item equipped to put it in.<br>
+<b>Papers</b> around the station (job information, procedures, chemicals, internals, a blueprint) can be read by clicking them.
+
+<!-- ===================================================================== -->
+<h3><a name="building"></a>10. Construction and repair</h3>
+Stand on a station floor and right-click a metal sheet, then choose <i>mold</i>. Recipes marked "2" need 2 sheets in your inventory.
+<table>
+<tr><th>Recipe</th><th>Sheets</th><th>Result</th></tr>
+<tr><td>Metal rods</td><td>1</td><td>2 rods</td></tr>
+<tr><td>Stool</td><td>1</td><td>A stool</td></tr>
+<tr><td>Table parts</td><td>2</td><td>Table parts; <i>assemble</i> them</td></tr>
+<tr><td>Rack parts</td><td>1</td><td>Rack parts; <i>assemble</i> them</td></tr>
+<tr><td>Canister</td><td>2</td><td>An empty oxygen or plasma canister</td></tr>
+<tr><td>Closet</td><td>2</td><td>An empty emergency closet</td></tr>
+<tr><td>Floor tiles</td><td>1</td><td>4 floor tiles</td></tr>
+<tr><td>Construct wall</td><td>2</td><td>A girder on the floor in front of you</td></tr>
+<tr><td>Repair wall</td><td>2</td><td>Turns the girder in front of you into a wall</td></tr>
+</table>
+
+<h4>Walls</h4>
+<table>
+<tr><th>From</th><th>To</th><th>How</th><th>Time</th></tr>
+<tr><td>Wall</td><td>Girder</td><td>Double-click with a welding tool (5 fuel). 2 sheets drop.</td><td>5 s</td></tr>
+<tr><td>Girder</td><td>Floor</td><td>Double-click with a wrench. 2 sheets drop.</td><td>10 s</td></tr>
+<tr><td>Floor</td><td>Girder</td><td><i>mold</i> &gt; construct wall</td><td>instant</td></tr>
+<tr><td>Girder</td><td>Wall</td><td><i>mold</i> &gt; repair wall</td><td>instant</td></tr>
+</table>
+Stand still while taking a wall apart. A girder is solid, but air and sight pass through it.
+
+<h4>Floors, windows and grilles</h4>
+<ul>
+<li><b>Floor tile</b>: <i>repair</i> fixes the floor you stand on; <i>construct</i> builds a floor on the space tile in front of you (with no air yet).</li>
+<li><b>Glass sheet</b>: <i>place</i> makes a one-sided window, or a full window from 2 sheets. Fasten it with a screwdriver; <i>rotate</i> a loose one.</li>
+<li><b>Metal rods</b>: <i>place</i> repairs a broken grille, or builds a new one (needs 2 metal sheets in your inventory, uses 1).</li>
+<li>Windows have 14 health: at 7 they come loose, at 0 they shatter. Weld a shard to get a glass sheet back.</li>
+<li>Grilles have 10 health. Burn weapons do full damage, brute weapons barely any. Wirecutters cut them at once.</li>
+</ul>
+
+<h4>Furniture</h4>
+<ul>
+<li><b>Chairs:</b> <i>buckle</i> straps you in so you cannot move and wind cannot push you; <i>unbuckle</i>; <i>rotate</i>.</li>
+<li><b>Tables and racks</b> block movement; a wrench takes them apart.</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h3><a name="machines"></a>11. Station machinery</h3>
+<h4>Doors</h4>
+<table>
+<tr><th>Door</th><th>How it opens</th></tr>
+<tr><td>Door, airlock</td><td>ID card with enough access, by double-click. Closing an airlock puts out fire on its tile.</td></tr>
+<tr><td>Interior glass door</td><td>Walk into it. Blocks air and movement on one side only.</td></tr>
+<tr><td>Fire door</td><td>Only the area's fire alarm opens and closes it.</td></tr>
+<tr><td>Pod door</td><td>Only the escape pod computer opens it.</td></tr>
+<tr><td>Shuttle door</td><td>Right-click <i>open</i> / <i>close</i>. No card needed.</td></tr>
+</table>
+Closed doors block air. A meteor forces doors open.
+
+<h4>Fire alarms</h4>
+An area turns <b>blue</b> on a fire alert (its fire doors close), <b>red</b> during engine ejection, or both.
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><tt>alarm</tt></td><td>Sound the fire alert for this area.</td></tr>
+<tr><td><tt>reset</tt></td><td>Clear the alert and open the area's fire doors.</td></tr>
+<tr><td><tt>Timer Lock</tt></td><td>Sound the alert after a delay, in tenths of a second (0 to 600).</td></tr>
+</table>
+
+<h4>Canisters</h4>
+<ul>
+<li>Oxygen canisters hold 75,000 oxygen; plasma canisters 50,000 plasma.</li>
+<li><i>Release:Amount</i> and <i>Release:All</i> let gas out onto their tile. <i>examine</i> shows what is inside.</li>
+<li>They have 20 health; weapons, fire and meteors burst them, dumping everything.</li>
+</ul>
+
+<h4>Air vents, filters, siphons and scrubbers</h4>
+<table>
+<tr><th>Machine</th><th>Automatic mode</th></tr>
+<tr><td>Air vent, siphon</td><td>Keeps its tile at 1,000 oxygen from its own small tank. It can top up a room, not refill one drained to space.</td></tr>
+<tr><td>Air filter, scrubber</td><td>Steadily filters plasma and CO2 out of the room.</td></tr>
+</table>
+<i>toggleauto</i> &gt; On puts a machine back in automatic mode; Off stops it. Siphons and scrubbers also have
+<i>togglevalve</i> (Release / Siphon). Double-click one to see its tank.
+
+<h4>Siphon switches</h4>
+Siphon switch computers control every siphon in their area; the master switch controls the whole station.
+<i>engageall</i> sucks the air out of the room, <i>disengageall</i> stops them, <i>releaseall</i> empties
+their tanks, <i>engagescrubbers</i> runs the scrubbers. Afterwards every machine stays in manual mode until
+someone uses <i>toggleauto</i> &gt; On on it.
+
+<h4>The engine</h4>
+<ul>
+<li><b>Injector:</b> with a plasma tank in your inventory, use <i>inject</i> to dump the whole tank on the far side of the injector.</li>
+<li><b>Igniter:</b> ignites plasma on its tile. Wear a fire suit in the engine.</li>
+<li><b>Engine ejection:</b> the engine computer's <i>Engine Eject Control</i> starts a 60-second countdown; using it
+ again stops it. At 0 the whole engine area, and anyone in it, is thrown into space, leaving a hole where it was.</li>
+</ul>
+
+<h4>Air tunnel</h4>
+The Air Tunnel Controller switches the tunnel off (it becomes open space) and on again. Seal the tunnel off before switching it off.
+
+<h4>Other machines</h4>
+<ul>
+<li><b>Tank Storage Units</b>: <i>dispense</i> oxygen or plasma tanks (10 of each).</li>
+<li><b>Welding fuel tanks</b>: refill your welder.</li>
+<li><b>Research computers</b>: <i>display</i> lists topics, <i>read</i> shows one.</li>
+<li><b>Pipe meters</b>: click to see the gas in the pipe.</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h3><a name="escape"></a>12. Escaping</h3>
+<h4>The emergency shuttle</h4>
+When the clock runs out, the shuttle docks. You have 3 minutes. It leaves with everyone standing on a
+shuttle tile. Anyone can use <i>restabalize</i> on the shuttle computer to give the shuttle clean air.
+
+<h4>Launching early</h4>
+After it docks, equip your ID card and double-click the shuttle computer. <b>Authorize</b> adds your
+card's name, <b>Repeal</b> removes it, <b>Abort</b> cancels all. With 3 different names, the shuttle leaves
+almost at once. Make sure everyone is aboard before the third vote.
+
+<h4>Escape pods</h4>
+<ol>
+<li>Right-click the pod and choose <i>board</i>. <i>load</i> puts whoever or whatever you are pulling into it.</li>
+<li>Someone uses <i>Launch</i> on the pod's computer, with a delay in tenths of a second (50 to 600). The station hears the warning.</li>
+<li>The pod door opens and the pod flies out.</li>
+</ol>
+Steer from inside: North = faster, South = slower (and stop), East = turn right, West = turn left.
+<i>eject</i> gets you out. At the end of a round, being in a pod counts as escaping (except for the traitor).
+
+<h4>Emergency closets</h4>
+<ul>
+<li>Each holds an oxygen tank and a gas mask. <i>open</i> / <i>close</i>; closing pulls everything on its tile inside. <i>stuff</i> puts what you are pulling in.</li>
+<li><b>Inside a closet you do not breathe the room's air</b>, so vacuum, plasma and CO2 cannot hurt you. Moving opens it.</li>
+<li>A lit welder welds it shut (or open). No one can get out of a welded closet on their own.</li>
+</ul>
+
+<h4>Space</h4>
+Without a tank you have about 40 seconds in space. You drift west unless anchored. Going far enough west
+takes you further out into deep space; heading east brings you back toward the station.
+
+<!-- ===================================================================== -->
+<h3><a name="talking"></a>13. Talking</h3>
+<table>
+<tr><th>You are</th><th>Who hears you</th></tr>
+<tr><td>Awake</td><td>Everyone who can see you.</td></tr>
+<tr><td>Unconscious</td><td>They hear only "*gasp*".</td></tr>
+<tr><td>Dead</td><td>Only other dead players.</td></tr>
+</table>
+Dead players hear everything the living say. Messages are limited to 300 characters.
+
+<h4>Radios</h4>
+Radios are in toolboxes and around the station; intercoms hang on walls. Use <i>send</i> on a radio in your
+hands or next to you, and <i>Set Frequency</i> to pick 0 to 5 (radios start on 3).
+<table>
+<tr><th>Frequency</th><th>Reaches</th></tr>
+<tr><td>1 to 4</td><td>Every radio and intercom on the same frequency.</td></tr>
+<tr><td>0</td><td>Every radio and intercom. A radio set to 0 hears only frequency 0.</td></tr>
+<tr><td>5</td><td>The PA: everyone hears it, radio or not.</td></tr>
+</table>
+A handheld radio is heard clearly within 1 tile, and as "Crackle, Crackle" within 3. An intercom is heard within 7 tiles.
+
+<!-- ===================================================================== -->
+<h3><a name="death"></a>14. Death and watching</h3>
+<ul>
+<li>When you die you drop everything except your mask and suit. Your body stays where it fell.</li>
+<li><i>watch</i> follows any player with your camera.</li>
+<li>In Dead chat, only the dead hear you.</li>
+<li><i>abandon_mob</i> (Extended mode only) brings you back as a new Researcher's Assistant. Please roleplay correctly!</li>
+<li>If every player is dead, the round ends 30 seconds later.</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h3><a name="quirks"></a>15. Quirks worth knowing</h3>
+This is the original 2003 game, odd corners included.
+<table>
+<tr><th>Quirk</th><th>What to do</th></tr>
+<tr><td><i>wear</i> on an ID card puts it in your suit slot (replacing a fire suit), and doors ignore it there.</td><td>Equip your card and double-click doors with it.</td></tr>
+<tr><td><i>mold</i> &gt; chair does not make a chair.</td><td>Chairs cannot be built.</td></tr>
+<tr><td><i>togglevalve</i> &gt; Stop makes the machine siphon.</td><td>Use <i>toggleauto</i> &gt; Off to stop it.</td></tr>
+<tr><td>After the third launch vote, or Abort, the shuttle computer stops taking votes.</td><td>Avoid Abort.</td></tr>
+<tr><td>A nearly empty tank also deals toxin damage.</td><td>Switch off internals before it runs dry.</td></tr>
+<tr><td>A gas mask alone barely helps against plasma, whatever the papers say.</td><td>Use a tank.</td></tr>
+<tr><td>"Milliseconds" in prompts are really tenths of a second.</td><td>50 = 5 seconds, 600 = 60 seconds.</td></tr>
+<tr><td>The ETA shows odd fractions.</td><td>Read the first number as minutes.</td></tr>
+<tr><td>You never wake up on your own at 20 health or less.</td><td>Someone has to heal you.</td></tr>
+<tr><td>New tanks show 100000 or 75000 on their label.</td><td>The real amounts are 20,000 and 10,000.</td></tr>
+<tr><td>The freezer at 1 coolant a second does not get colder.</td><td>Set it to 2 or more.</td></tr>
+<tr><td>Fire alarms only go off when fire reaches their own tile.</td><td>Sound the alarm by hand.</td></tr>
+<tr><td><i>examine</i> starts with "To be implemented".</td><td>The text after it is real.</td></tr>
+</table>
+</body></html>
