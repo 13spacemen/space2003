@@ -25,7 +25,7 @@ var/master_mode = "secret"
 	name = "Space Station 13 (2003)"
 	hub = "Exadv1.spacestation13"
 	hub_password = "kMZy3U5jJHSiBQjr"
-	status = "<B>Classic Space Station 13 (2003)</B><br>Experience the original Space Station 13 by Exadv1!<br>Updated 16th December 2026."
+	status = "<B>Classic Space Station 13 (2003)</B><br>Experience the original Space Station 13 by Exadv1!<br>Updated 20th December 2026."
 	turf = /turf/space
 	view = "15x15"
 
