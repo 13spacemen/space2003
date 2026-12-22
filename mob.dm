@@ -173,12 +173,14 @@
 		null,
 	)
 #ifdef OPENDREAM
-	// These are BYOND accounts. On SS14 anyone could have the same names.
-	var/static/admin_keys = list()
+	// SS14 accounts, in lowercase. Not the BYOND ones below, as on SS14 anyone could have the same names.
+	var/static/admin_keys = list("galaxybro")
+	var/is_admin = lowertext(key) in admin_keys
 #else
 	var/static/admin_keys = list("Exadv1", "Roara", "Thief jack")
+	var/is_admin = key in admin_keys
 #endif
-	if((key in admin_keys) || (world.address == client:address || (client:address in localhost_addresses)))
+	if(is_admin || (world.address == client:address || (client:address in localhost_addresses)))
 		verbs += /mob/proc/mute
 		verbs += /mob/proc/changemessage
 		verbs += /mob/proc/boot

@@ -32,6 +32,23 @@ foreach ($exe in $compiler, $server) {
     if (-not (Test-Path $exe)) { throw "$exe is missing. Build OpenDream first with: dotnet build -c Release" }
 }
 
+# The hub needs this PC's public address. The server looks it up too, but only once when it starts, and isn't
+# listed at all if that fails. This tries a few times, and otherwise uses the address of the previous round.
+function Get-PublicAddress([string] $previous) {
+    [Net.ServicePointManager]::SecurityProtocol = "Tls12"
+    foreach ($attempt in 1..8) {
+        try {
+            $ip = (Invoke-RestMethod "https://api.ipify.org?format=json" -TimeoutSec 5).ip
+            if ($ip) { return "ss14://${ip}:$Port/" }
+        } catch {
+            Write-Host "Couldn't look up the public address (attempt $attempt): $($_.Exception.Message)"
+        }
+    }
+
+    $previous
+}
+
+$address = ""
 while ($true) {
     Push-Location $game
     try {
@@ -41,10 +58,17 @@ while ($true) {
         Pop-Location
     }
 
-    Write-Host "Starting the server on port $Port"
+    $hub = @("--cvar", "hub.advertise=$advertise")
+    if ($Public) {
+        $address = Get-PublicAddress $address
+        if ($address) { $hub += "--cvar", "hub.server_url=$address" }
+        else { Write-Host "Without its public address, the server may not be listed on the hub" }
+    }
+
+    Write-Host "Starting the server on port $Port $address"
     Push-Location (Split-Path $server -Parent)
     try {
-        & $server --config-file $config --cvar "opendream.json_path=$json" --cvar "net.port=$Port" --cvar "hub.advertise=$advertise"
+        & $server --config-file $config --cvar "opendream.json_path=$json" --cvar "net.port=$Port" @hub
     } finally {
         Pop-Location
     }
