@@ -68,6 +68,15 @@
 	name = replacetext(name, "<", "")
 	return replacetext(name, ">", "")
 
+// Without this, a player whose name starts with a lowercase letter is "the
+// name". Usernames often do on SS14; BYOND's own handling is left as it is.
+/proc/proper_name(name)
+#ifdef OPENDREAM
+	return "\proper[name]"
+#else
+	return name
+#endif
+
 /proc/log_say(mob/speaker, message, channel = "say")
 	var/state = "alive"
 	if(speaker.stat == 1)

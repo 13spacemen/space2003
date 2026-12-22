@@ -99,6 +99,7 @@
 
 /mob/Login()
 	..()
+	name = proper_name(name)
 	rname = name
 	UpdateClothing()
 	if(!main1)
@@ -175,10 +176,10 @@
 #ifdef OPENDREAM
 	// SS14 accounts, in lowercase. Not the BYOND ones below, as on SS14 anyone could have the same names.
 	var/static/admin_keys = list("galaxybro")
-	var/is_admin = lowertext(key) in admin_keys
+	var/is_admin = (lowertext(key) in admin_keys)
 #else
 	var/static/admin_keys = list("Exadv1", "Roara", "Thief jack")
-	var/is_admin = key in admin_keys
+	var/is_admin = (key in admin_keys)
 #endif
 	if(is_admin || (world.address == client:address || (client:address in localhost_addresses)))
 		verbs += /mob/proc/mute
@@ -195,7 +196,7 @@
 	if(ticker && (ticker:timeleft && !locate(/obj/item/weapon/card/id) in src))
 		var/I = new /obj/item/weapon/card/id(src)
 		I:assignment = "Researcher's Assistant"
-		I:registered = name
+		I:registered = "[name]"
 		I:access_level = 1
 		I:lab_access = 1
 		I:engine_access = 0
@@ -552,9 +553,10 @@
 		usr << "\blue<B>You must be dead to use this! It also must be Extended mode.</B>"
 		return
 	usr << "\blue<B>Please roleplay correctly!</B>"
+	var/player = key
 	var/M = new /mob()
-	M:name = client
-	M:key = client
+	M:name = player
+	M:key = player
 
 /mob/proc/who()
 	usr << "<B>Current Players:</B>"
@@ -582,7 +584,7 @@
 			else
 				overlays += image(icon = 'icons/mob.dmi', icon_state = "fire_suit2", layer = MOB_LAYER)
 	if(wear_id)
-		name = wear_id:registered
+		name = proper_name(wear_id:registered)
 	else
 		name = rname
 	if(gender == "female")

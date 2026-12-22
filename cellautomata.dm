@@ -125,7 +125,7 @@ var/master_mode = "secret"
 		mobs1 -= M
 		if(M:client)
 			var/C = new /obj/item/weapon/card/id(M)
-			C:registered = M:name
+			C:registered = "[M:name]"
 			if(!jobs)
 				C:assignment = "Researcher's Assistant"
 				C:access_level = 1
