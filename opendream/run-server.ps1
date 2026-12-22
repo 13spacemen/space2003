@@ -8,10 +8,15 @@
 #
 # -OpenDream is a built OpenDream checkout (dotnet build -c Release). The game is compiled again before
 # each start, so changes to the code are picked up at the next round.
+#
+# -Public lists the server on the SS14 hub, which shows its IP address to everyone. The router has to
+# forward the port (8888 unless -Port says otherwise) to this PC, for both TCP and UDP.
+# The name, tags and links shown in the launcher are in server_config.toml.
 
 param(
     [Parameter(Mandatory)] [string] $OpenDream,
-    [int] $Port = 1212,
+    [int] $Port = 8888,
+    [switch] $Public,
     [int] $RestartDelay = 5
 )
 
@@ -20,6 +25,8 @@ $game = Split-Path $PSScriptRoot -Parent
 $compiler = Join-Path $OpenDream "bin\DMCompiler\DMCompiler.exe"
 $server = Join-Path $OpenDream "bin\Content.Server\OpenDreamServer.exe"
 $json = Join-Path $game "cellautomata.json"
+$config = Join-Path $PSScriptRoot "server_config.toml"
+$advertise = if ($Public) { "true" } else { "false" }
 
 foreach ($exe in $compiler, $server) {
     if (-not (Test-Path $exe)) { throw "$exe is missing. Build OpenDream first with: dotnet build -c Release" }
@@ -28,7 +35,7 @@ foreach ($exe in $compiler, $server) {
 while ($true) {
     Push-Location $game
     try {
-        & $compiler cellautomata.dme | Select-String -NotMatch "src = view\(\) is unimplemented"
+        & $compiler cellautomata.dme
         if ($LASTEXITCODE -ne 0) { throw "The game didn't compile" }
     } finally {
         Pop-Location
@@ -37,7 +44,7 @@ while ($true) {
     Write-Host "Starting the server on port $Port"
     Push-Location (Split-Path $server -Parent)
     try {
-        & $server --cvar "opendream.json_path=$json" --cvar "net.port=$Port"
+        & $server --config-file $config --cvar "opendream.json_path=$json" --cvar "net.port=$Port" --cvar "hub.advertise=$advertise"
     } finally {
         Pop-Location
     }

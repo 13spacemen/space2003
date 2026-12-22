@@ -172,7 +172,13 @@
 		"::1",
 		null,
 	)
-	if((key in list("Exadv1", "Roara", "Thief jack")) || (world.address == client:address || (client:address in localhost_addresses)))
+#ifdef OPENDREAM
+	// These are BYOND accounts. On SS14 anyone could have the same names.
+	var/static/admin_keys = list()
+#else
+	var/static/admin_keys = list("Exadv1", "Roara", "Thief jack")
+#endif
+	if((key in admin_keys) || (world.address == client:address || (client:address in localhost_addresses)))
 		verbs += /mob/proc/mute
 		verbs += /mob/proc/changemessage
 		verbs += /mob/proc/boot

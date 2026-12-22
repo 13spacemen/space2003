@@ -1,0 +1,23 @@
+# Settings for running space2003 on OpenDream. run-server.ps1 passes this file to the server.
+# The port and whether the server is listed on the hub are set by run-server.ps1 (-Port and -Public).
+
+[game]
+# The name shown in the SS14 launcher. The hub rules don't allow adverts in it.
+hostname = "Space Station 13 (2003)"
+desc = "Classic Space Station 13 from 2003. Experience the original Space Station 13 by Exadv1!"
+
+[hub]
+tags = "lang:en"
+
+[auth]
+# Players need an SS14 account
+mode = 1
+
+[build]
+# Keeps the launcher's download of this game apart from other servers' downloads
+fork_id = "space2003"
+
+[infolinks]
+# The hub rules ask for some way to contact whoever runs the server
+discord = "https://discord.gg/Q6exN3NU6"
+github = "https://github.com/13spacemen/space2003"
