@@ -12,12 +12,17 @@
 # -Public lists the server on the SS14 hub, which shows its IP address to everyone. The router has to
 # forward the port (8888 unless -Port says otherwise) to this PC, for both TCP and UDP.
 # The name, tags and links shown in the launcher are in server_config.toml.
+#
+# An icon next to the clock shows that the server runs (tray-icon.ps1), unless -NoTrayIcon is given. Double-clicking
+# it opens the file given as -ServerWindow, if any.
 
 param(
     [Parameter(Mandatory)] [string] $OpenDream,
     [int] $Port = 8888,
     [switch] $Public,
-    [int] $RestartDelay = 5
+    [int] $RestartDelay = 5,
+    [switch] $NoTrayIcon,
+    [string] $ServerWindow
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,6 +51,17 @@ function Get-PublicAddress([string] $previous) {
     }
 
     $previous
+}
+
+# Started through cmd, which ends at once, so that it isn't stopped together with this: it has to remove its icon
+if (-not $NoTrayIcon) {
+    $tray = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ""$(Join-Path $PSScriptRoot "tray-icon.ps1")"" -RunnerId $PID -Port $Port"
+    if ($ServerWindow) { $tray += " -ServerWindow ""$ServerWindow""" }
+    try {
+        Start-Process cmd.exe -ArgumentList "/d /s /c ""start """" /b $tray""" -WindowStyle Hidden
+    } catch {
+        Write-Host "Couldn't show the tray icon: $($_.Exception.Message)"
+    }
 }
 
 $address = ""
