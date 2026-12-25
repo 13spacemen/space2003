@@ -94,6 +94,46 @@
 	var/log = file("logs/chat-[time2text(world.realtime, "YYYY-MM-DD")].log")
 	log << "[time2text(world.timeofday, "hh:mm:ss")] [channel] [speaker.ckey] ([speaker.name]) \[[state]\] ([where]): [message]"
 
+// --- Runtime error log ------------------------------------------------------
+// Runtime errors still show up where they always did; this also keeps them in
+// logs/runtime-DATE.log. After the first time, an error on the same line is
+// only counted: it is mentioned again the 10th, 100th, 1000th... time.
+// BYOND itself leaves out the call stack (E.desc) after about 100 errors.
+
+/world/Error(exception/E)
+	..()
+	if(istype(E))
+		log_runtime(E, usr)
+
+/proc/log_runtime(exception/E, mob/user)
+	var/static/list/times_seen = list() // Starts again when the world reboots
+	var/log = file("logs/runtime-[time2text(world.realtime, "YYYY-MM-DD")].log")
+	var/time = time2text(world.timeofday, "hh:mm:ss")
+	var/source = E.file ? "[E.file]:[E.line]" : "[E.name]"
+	var/count = times_seen[source] + 1
+	times_seen[source] = count
+	if(count > 1)
+		while(count >= 10 && count % 10 == 0)
+			count /= 10
+		if(count == 1)
+			log << "[time] seen [times_seen[source]] times since the last restart: [source]: [E.name]"
+		return
+
+#ifdef OPENDREAM
+	var/platform = "OpenDream"
+#else
+	var/platform = "BYOND"
+#endif
+	var/players = 0
+	for(var/client/C)
+		players++
+	var/seconds = round(world.time / 10)
+	log << "[time] [platform], [round(seconds / 60)]m [seconds % 60]s after the last restart, mode: [ticker ? ticker:mode : "not started"], players: [players]"
+	log << "[source]: [E.name]"
+	if(ismob(user))
+		log << "usr: [user.key] ([user.name]) at [user.x],[user.y],[user.z]"
+	log << "[E.desc]\n"
+
 // --- Live hub status: the static text from /world/status plus the mode ------
 
 var/base_status
