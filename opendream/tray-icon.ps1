@@ -1,6 +1,6 @@
 # Shows an icon next to the clock for as long as the server runs, as Dream Daemon does. run-server.ps1 starts this.
 #
-# The icon is gray while the server starts, such as between rounds, and in color once players can join.
+# The icon is gray while the server starts, and in color once players can join.
 # Right-click it to stop the server. Windows may put it behind the ^ button; drag it out to always see it.
 
 param(

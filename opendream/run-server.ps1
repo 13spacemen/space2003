@@ -1,16 +1,18 @@
 # Runs space2003 on OpenDream, and starts it again whenever it stops.
 #
-# On OpenDream, world.Reboot() (the end of a round) stops the server instead of restarting the world.
-# This script starts it again, and players who joined through the SS14 launcher rejoin by themselves.
-# Press Ctrl+C to stop it for good.
+# world.Reboot() (the end of a round) starts the world over in the running server, with everyone still connected.
+# When that can't be done, as after an icon changed, the server stops. This script starts it again, and players
+# who joined through the SS14 launcher rejoin by themselves. Press Ctrl+C to stop it for good.
 #
 #   .\opendream\run-server.ps1 -OpenDream C:\path\to\OpenDream
 #
-# -OpenDream is a built OpenDream checkout (dotnet build -c Release). The game is compiled again before
-# each start, so changes to the code are picked up at the next round.
+# -OpenDream is a built OpenDream checkout (dotnet build -c Release). The game is compiled before each start, and
+# again whenever its code changes, so changes are picked up at the next round. If one doesn't compile, the rounds
+# go on without it and the errors are in the temporary folder's space2003-compile.log.
 #
 # -Public lists the server on the SS14 hub, which shows its IP address to everyone. The router has to
-# forward the port (8888 unless -Port says otherwise) to this PC, for both TCP and UDP.
+# forward the port (8888 unless -Port says otherwise) to this PC, for both TCP and UDP. If the address changes
+# while the server runs, start it again.
 # The name, tags and links shown in the launcher are in server_config.toml.
 #
 # An icon next to the clock shows that the server runs (tray-icon.ps1), unless -NoTrayIcon is given. Double-clicking
@@ -64,12 +66,34 @@ if (-not $NoTrayIcon) {
     }
 }
 
+# Compiles the game while the server runs, once nothing has been saved for a while. The server loads the result
+# at the end of the round. This is a job, as the server has this window's output.
+$compileLog = Join-Path $env:TEMP "space2003-compile.log"
+$compileOnChange = {
+    param([string] $game, [string] $compiler, [string] $log, [DateTime] $compiled)
+
+    Set-Location $game
+    while ($true) {
+        Start-Sleep -Seconds 5
+        $changed = Get-ChildItem *.dm, *.dme, *.dmm, *.dmf, *.html, icons\*.dmi | Sort-Object LastWriteTimeUtc | Select-Object -Last 1
+        if ($changed.LastWriteTimeUtc -le $compiled -or $changed.LastWriteTimeUtc -gt [DateTime]::UtcNow.AddSeconds(-10)) { continue }
+
+        $compiled = [DateTime]::UtcNow
+        & $compiler cellautomata.dme *> $log
+    }
+}
+
 $address = ""
+$started = $false
 while ($true) {
+    $compiled = [DateTime]::UtcNow
     Push-Location $game
     try {
         & $compiler cellautomata.dme
-        if ($LASTEXITCODE -ne 0) { throw "The game didn't compile" }
+        if ($LASTEXITCODE -ne 0) {
+            if (-not $started) { throw "The game didn't compile" }
+            Write-Host "The game didn't compile, so the server goes on with the last version that did"
+        }
     } finally {
         Pop-Location
     }
@@ -82,11 +106,14 @@ while ($true) {
     }
 
     Write-Host "Starting the server on port $Port $address"
+    $started = $true
+    $job = Start-Job $compileOnChange -ArgumentList $game, $compiler, $compileLog, $compiled
     Push-Location (Split-Path $server -Parent)
     try {
         & $server --config-file $config --cvar "opendream.json_path=$json" --cvar "net.port=$Port" @hub
     } finally {
         Pop-Location
+        Remove-Job $job -Force
     }
 
     Write-Host "The server stopped (exit code $LASTEXITCODE). Starting it again in $RestartDelay seconds; press Ctrl+C to stop."
