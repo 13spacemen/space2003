@@ -1,0 +1,20 @@
+# What OpenDream's optional 3D view (the \ key) has to know about this game. BYOND doesn't use this file.
+# The settings are described in OpenDream's OpenDreamShared/Rendering/View3DRules.cs.
+
+# The tab with the 3D view's commands. Without this there's no such tab.
+verb_category: OOC
+
+# Things lie on what's below them, rather than standing up behind it: this game has one plane, and tables would hide
+# what's on them
+upright_plane: 4
+upright_layer: 0.5
+window_layer: 5
+
+# Drawn as open space, not fog
+open_turfs:
+- name: space
+
+# Walls you can see through
+clear_walls:
+- name: wall
+- name: window
